@@ -41,6 +41,7 @@ Fundação técnica da Fase 1 escrita (sem nenhuma mecânica de jogo ainda):
 Ferramentas instaladas no iMac: Godot 4.7.2, Git LFS 3.8.1. Incluído no projeto: GUT 9.7.1 (MIT) em `addons/gut`.
 
 ## Tarefas anotadas para fases futuras
+- Arte-chave/logotipo ALIENYX (`assets/ui/key_art/alienyx_key_art_v1.jpg`) está no menu como **placeholder**: falta ferramenta/plano/licença em `assets/PROVENANCE.md` e checagem de originalidade do anel (doc 08)
 - Texto nítido em tela Retina: hoje `allow_hidpi=false` (texto levemente desfocado no iMac 4K). Na fase de interface: HiDPI ligado + 3D renderizado em escala menor (Fase 6/8)
 - Troca automática de renderer ao mudar o perfil de qualidade (Fase 8)
 - Pré-compilação de shaders na primeira abertura (Fase 8)

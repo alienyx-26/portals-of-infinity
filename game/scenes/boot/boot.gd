@@ -3,6 +3,8 @@
 extends Control
 
 const PORTAL_TEST_SCENE: String = "res://game/scenes/dev/portal_test.tscn"
+## Arte-chave com o logotipo. PLACEHOLDER até a licença ser confirmada (assets/PROVENANCE.md).
+const KEY_ART: String = "res://assets/ui/key_art/alienyx_key_art_v1.jpg"
 
 var _title: Label
 var _title_tagline: Label
@@ -38,11 +40,27 @@ func _build() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
+	var outer := VBoxContainer.new()
+	outer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	outer.add_theme_constant_override("separation", 8)
+	add_child(outer)
+
+	# Arte-chave no topo (o logotipo já traz o título). Sem a arte, usa o título em texto.
+	var has_art: bool = ResourceLoader.exists(KEY_ART)
+	if has_art:
+		var art := TextureRect.new()
+		art.texture = load(KEY_ART)
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		art.size_flags_stretch_ratio = 1.6
+		outer.add_child(art)
+
 	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	outer.add_child(center)
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 14)
+	box.add_theme_constant_override("separation", 12)
 	box.custom_minimum_size = Vector2(760, 0)
 	center.add_child(box)
 
@@ -52,6 +70,8 @@ func _build() -> void:
 	_title_tagline.modulate = Color(0.45, 0.85, 1.0)
 	_subtitle = _label(box, 20, HORIZONTAL_ALIGNMENT_CENTER)
 	_subtitle.modulate = Color(0.7, 0.8, 1.0)
+	_title.visible = not has_art
+	_title_tagline.visible = not has_art
 	box.add_child(HSeparator.new())
 
 	var lang_row := HBoxContainer.new()
@@ -93,7 +113,8 @@ func _refresh_texts() -> void:
 	var parts: PackedStringArray = full_title.split(":", true, 1)
 	_title.text = parts[0].strip_edges()
 	_title_tagline.text = parts[1].strip_edges() if parts.size() > 1 else ""
-	_title_tagline.visible = parts.size() > 1
+	if _title.visible:
+		_title_tagline.visible = parts.size() > 1
 	_subtitle.text = tr("GAME_SUBTITLE")
 	_lang_label.text = tr("MENU_LANGUAGE")
 	_quality_label.text = tr("MENU_QUALITY")
