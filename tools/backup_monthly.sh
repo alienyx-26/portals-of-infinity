@@ -38,7 +38,7 @@ else
 fi
 
 cat > "$OUT_DIR/LEIA-ME.txt" <<TXT
-PORTAIS DO INFINITO — backup de $STAMP
+ALIENYX: BEYOND THE GATE — backup de $STAMP
 Commit atual: $(git rev-parse --short HEAD) — $(git log -1 --pretty=%s)
 
 Como restaurar (um comando por vez, numa pasta vazia):
@@ -53,7 +53,7 @@ echo "== Pronto: $OUT_DIR =="
 ls -lh "$OUT_DIR"
 echo ""
 echo "Próximo passo: rode  bash tools/restore_test.sh  e depois arraste a pasta $STAMP"
-echo "para PortaisDoInfinito/backups no Google Drive (drive.google.com)."
+echo "para a pasta do jogo no Google Drive (PortaisDoInfinito/backups) (drive.google.com)."
 if command -v open > /dev/null; then
   open "$HOME/PortalsBackups"
 fi

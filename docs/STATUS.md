@@ -1,8 +1,10 @@
 # STATUS — fonte única da verdade
 
+Jogo: **ALIENYX: BEYOND THE GATE** (antes: PORTAIS DO INFINITO — renomeado em 02/12/2026, ADR-006)
+
 Legenda: ✅ testado · 🟡 implementado (não testado) · 📄 documentado · ⏳ pendente
 
-Atualizado em: 02/12/2026 — **Fase 0 aprovada**; Fase 1 em andamento (1.1 a 1.6 concluídas; falta 1.7 — backup no Google Drive)
+Atualizado em: 02/12/2026 — **Fase 0 aprovada**; **Fase 1 concluída** (etapas 1.1 a 1.7). Próxima: Fase 2 — protótipo do NEXUS (arquitetura a aprovar)
 
 ## Fase 0 — Fundação
 | Item | Estado |
@@ -27,7 +29,7 @@ Atualizado em: 02/12/2026 — **Fase 0 aprovada**; Fase 1 em andamento (1.1 a 1.
 | 1.4 ContentRegistry | ✅ testado no iMac: `ContentCatalog`, `ContentLoader`, manifesto `base`, `tools/validate_content.gd`; 7 testes |
 | 1.5 SaveService | ✅ testado no iMac: envelope + checksum, escrita atômica, 2 backups, perfil, migrações, quarentena, seções órfãs, save congelado; 18 testes |
 | 1.6 SceneRouter + perfis + localização | ✅ testado no iMac: transição de portal, 4 perfis (ADR-004), pt-BR/en, menu provisório; fumaça 22/22. Troca automática de renderer fica para a Fase 8 |
-| 1.7 Backup ativo (GitHub + Google Drive) | 🟡 scripts prontos e testados fora do iMac (`tools/backup_monthly.sh`, `tools/restore_test.sh`); falta: criar pasta no Drive, primeiro backup + restauração no iMac |
+| 1.7 Backup ativo (GitHub + Google Drive) | ✅ concluído em 02/12/2026: scripts no commit `01372af`; primeiro backup, teste de restauração e envio ao Google Drive (`PortaisDoInfinito/backups/2026-12-02`) feitos pelo Franco |
 
 ## Código
 Fundação técnica da Fase 1 escrita (sem nenhuma mecânica de jogo ainda):
@@ -37,6 +39,12 @@ Fundação técnica da Fase 1 escrita (sem nenhuma mecânica de jogo ainda):
 - Testes: 33 unitários (GUT) + 22 verificações de fumaça + validação de conteúdo — **todos passando no iMac (Godot 4.7.2) em 02/12/2026**. Rodar no iMac: `bash tools/run_tests.sh`
 
 Ferramentas instaladas no iMac: Godot 4.7.2, Git LFS 3.8.1. Incluído no projeto: GUT 9.7.1 (MIT) em `addons/gut`.
+
+## Tarefas anotadas para fases futuras
+- Texto nítido em tela Retina: hoje `allow_hidpi=false` (texto levemente desfocado no iMac 4K). Na fase de interface: HiDPI ligado + 3D renderizado em escala menor (Fase 6/8)
+- Troca automática de renderer ao mudar o perfil de qualidade (Fase 8)
+- Pré-compilação de shaders na primeira abertura (Fase 8)
+- Formato de combate: protótipo antes da Fase 5 (doc 11)
 
 ## Pendências de configuração
 - Definir orçamento de Git LFS em US$ 0 no GitHub (Settings → Billing → Budgets)

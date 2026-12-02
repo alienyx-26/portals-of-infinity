@@ -41,7 +41,7 @@ Por que dois provedores: se a conta do GitHub tiver problema, o Google Drive tem
 ## 5. Proteção da propriedade intelectual
 - Registro de origem de cada asset (`assets/PROVENANCE.md`) e provas de licença na pasta em nuvem.
 - Documentos de narrativa e design versionados no Git (o histórico serve como prova de autoria com data).
-- Avaliar registro de marca "PORTAIS DO INFINITO" (e do nome em inglês) antes do anúncio público — custo e jurisdições a decidir mais tarde.
+- Avaliar registro de marca "ALIENYX: BEYOND THE GATE" (e da marca ALIENYX isolada) antes do anúncio público — ver ADR-006 (busca de anterioridade e jurisdições a decidir).
 
 ## 6. Disco do iMac (pré-requisito)
 Com o disco 99% cheio, nenhuma rotina acima funciona. Meta: **≥ 30 GB livres** antes da Fase 1, e manter acima de 20 GB durante o desenvolvimento.

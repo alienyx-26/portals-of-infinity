@@ -1,6 +1,8 @@
-# PORTAIS DO INFINITO
+# ALIENYX: BEYOND THE GATE
 
 Jogo independente de aventura cinematográfica — ficção científica, fantasia e exploração através de uma rede ancestral de portais.
+
+*Nome anterior do projeto: PORTAIS DO INFINITO (até 02/12/2026).*
 
 Feelink Studio · Bilar Services LLC · Todos os direitos reservados.
 
@@ -23,11 +25,11 @@ Repositório: `github.com/alienyx-26/portals-of-infinity` (privado)
 | [docs/10-renderizacao-e-qualidade.md](docs/10-renderizacao-e-qualidade.md) | Versão do Godot, renderer e perfis de qualidade |
 | [docs/11-proposta-de-combate.md](docs/11-proposta-de-combate.md) | Proposta de combate tático (em avaliação) |
 | [docs/STATUS.md](docs/STATUS.md) | O que está implementado, testado e pendente |
-| [docs/decisions/](docs/decisions/) | Registros de decisão (ADR) |
+| [docs/decisions/](docs/decisions/) | Registros de decisão (ADR), incluindo o nome do jogo (ADR-006) |
 
 ## Estrutura de pastas (proposta)
 ```
-portais-do-infinito/
+portals-of-infinity/
 ├── CLAUDE.md
 ├── README.md
 ├── project.godot

@@ -1,5 +1,7 @@
 # 00 — Visão geral
 
+**Nome oficial:** ALIENYX: BEYOND THE GATE (definido pelo Franco em 02/12/2026; antes: PORTAIS DO INFINITO). Título igual em todos os idiomas.
+
 ## Premissa
 A humanidade descobre uma rede ancestral de portais que conecta planetas desconhecidos, civilizações esquecidas e tecnologias muito avançadas. Uma pequena expedição humana investiga quem construiu os portais e por quê, enquanto forças tentam impedir a reativação da rede.
 

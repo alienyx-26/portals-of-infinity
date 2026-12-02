@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Portais do Infinito"
-config/description="PORTAIS DO INFINITO — Feelink Studio"
+config/name="Alienyx Beyond the Gate"
+config/description="ALIENYX: BEYOND THE GATE — Feelink Studio"
 run/main_scene="res://game/scenes/boot/boot.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 

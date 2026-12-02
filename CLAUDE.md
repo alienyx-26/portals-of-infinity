@@ -1,6 +1,8 @@
-# CLAUDE.md — PORTAIS DO INFINITO
+# CLAUDE.md — ALIENYX: BEYOND THE GATE
 
 Guia de trabalho para o Claude Code neste repositório. Leia este arquivo inteiro antes de qualquer tarefa.
+
+> Nome oficial do jogo: **ALIENYX: BEYOND THE GATE** (desde 02/12/2026; nome anterior: PORTAIS DO INFINITO). O título não é traduzido: é o mesmo em todos os idiomas. O repositório continua `portals-of-infinity` (nome interno). Ver `ADR-006`.
 
 ## Projeto em uma frase
 Jogo independente de aventura cinematográfica (ficção científica + fantasia): uma expedição humana atravessa uma rede ancestral de portais, monta uma equipe colecionável, usa o NEXUS (máquina alienígena de rolos e símbolos), explora planetas e enfrenta combates estratégicos.

@@ -5,6 +5,7 @@ extends Control
 const PORTAL_TEST_SCENE: String = "res://game/scenes/dev/portal_test.tscn"
 
 var _title: Label
+var _title_tagline: Label
 var _subtitle: Label
 var _status: Label
 var _info: Label
@@ -45,7 +46,10 @@ func _build() -> void:
 	box.custom_minimum_size = Vector2(760, 0)
 	center.add_child(box)
 
-	_title = _label(box, 56, HORIZONTAL_ALIGNMENT_CENTER)
+	# Título em estilo de logotipo: "ALIENYX" grande, "BEYOND THE GATE" menor abaixo.
+	_title = _label(box, 72, HORIZONTAL_ALIGNMENT_CENTER)
+	_title_tagline = _label(box, 26, HORIZONTAL_ALIGNMENT_CENTER)
+	_title_tagline.modulate = Color(0.45, 0.85, 1.0)
 	_subtitle = _label(box, 20, HORIZONTAL_ALIGNMENT_CENTER)
 	_subtitle.modulate = Color(0.7, 0.8, 1.0)
 	box.add_child(HSeparator.new())
@@ -85,7 +89,11 @@ func _build() -> void:
 
 
 func _refresh_texts() -> void:
-	_title.text = tr("GAME_TITLE")
+	var full_title: String = tr("GAME_TITLE")
+	var parts: PackedStringArray = full_title.split(":", true, 1)
+	_title.text = parts[0].strip_edges()
+	_title_tagline.text = parts[1].strip_edges() if parts.size() > 1 else ""
+	_title_tagline.visible = parts.size() > 1
 	_subtitle.text = tr("GAME_SUBTITLE")
 	_lang_label.text = tr("MENU_LANGUAGE")
 	_quality_label.text = tr("MENU_QUALITY")
