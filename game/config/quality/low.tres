@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QualityProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/core/quality/quality_profile.gd" id="1_quality"]
+
+[resource]
+script = ExtResource("1_quality")
+id = "low"
+name_key = "QUALITY_LOW"
+renderer = "gl_compatibility"
+scaling_3d_scale = 0.75
+msaa_3d = 0
+shadow_size = 1024
+ssao = false
+glow = true
+volumetric_fog = false
+sdfgi = false
+mesh_lod_threshold = 2.0

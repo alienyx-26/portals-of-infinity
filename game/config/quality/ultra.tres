@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QualityProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/core/quality/quality_profile.gd" id="1_quality"]
+
+[resource]
+script = ExtResource("1_quality")
+id = "ultra"
+name_key = "QUALITY_ULTRA"
+renderer = "forward_plus"
+scaling_3d_scale = 1.0
+msaa_3d = 2
+shadow_size = 8192
+ssao = true
+glow = true
+volumetric_fog = true
+sdfgi = true
+mesh_lod_threshold = 0.5

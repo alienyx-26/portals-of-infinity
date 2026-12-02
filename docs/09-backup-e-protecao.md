@@ -19,6 +19,7 @@ Por que dois provedores: se a conta do GitHub tiver problema, o Google Drive tem
 - Repositório GitHub **privado**, com autenticação de dois fatores na conta.
 - Orçamento de Git LFS em **US$ 0**: se a cota estourar, o GitHub bloqueia o LFS até o mês seguinte em vez de cobrar. Monitorar uso em Settings → Billing.
 - Branch `main` protegida contra `force push` e exclusão.
+- `git config lfs.locksverify false` neste repositório: o token de acesso fino não tem permissão para a API de travas do LFS, e travas não são usadas (projeto de uma pessoa).
 - `.gitignore` exclui `.godot/` (cache), builds e arquivos do sistema.
 - Nenhuma chave, senha ou token no repositório (futuras chaves da Steam ficam fora, em arquivo ignorado).
 

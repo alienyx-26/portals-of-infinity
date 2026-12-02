@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QualityProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/core/quality/quality_profile.gd" id="1_quality"]
+
+[resource]
+script = ExtResource("1_quality")
+id = "medium"
+name_key = "QUALITY_MEDIUM"
+renderer = "mobile"
+scaling_3d_scale = 1.0
+msaa_3d = 0
+shadow_size = 2048
+ssao = false
+glow = true
+volumetric_fog = false
+sdfgi = false
+mesh_lod_threshold = 1.0

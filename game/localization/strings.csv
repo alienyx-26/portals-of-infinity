@@ -1,0 +1,20 @@
+keys,pt_BR,en
+GAME_TITLE,PORTAIS DO INFINITO,PORTALS OF INFINITY
+GAME_SUBTITLE,Fundação técnica — versão de desenvolvimento,Technical foundation — development build
+PACK_BASE_NAME,Jogo principal,Main game
+MENU_TEST_PORTAL,Testar transição de portal,Test portal transition
+MENU_TEST_SAVE,Testar salvamento,Test saving
+MENU_LANGUAGE,Idioma,Language
+MENU_QUALITY,Qualidade gráfica,Graphics quality
+MENU_BACK,Voltar,Back
+MENU_QUIT,Sair,Quit
+QUALITY_LOW,Baixa,Low
+QUALITY_MEDIUM,Média,Medium
+QUALITY_HIGH,Alta,High
+QUALITY_ULTRA,Ultra,Ultra
+INFO_RENDERER,Renderizador,Renderer
+INFO_RESTART_REQUIRED,"Reinicie o jogo para aplicar o renderizador ""%s"".","Restart the game to apply the ""%s"" renderer."
+SAVE_OK,Jogo salvo no espaço %d.,Game saved to slot %d.
+SAVE_FAILED,Falha ao salvar: %s,Save failed: %s
+LOAD_OK,Jogo carregado do espaço %d (%s).,Game loaded from slot %d (%s).
+PORTAL_TEST_TITLE,Do outro lado do portal,On the other side of the portal

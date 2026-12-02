@@ -2,7 +2,7 @@
 
 Legenda: ✅ testado · 🟡 implementado (não testado) · 📄 documentado · ⏳ pendente
 
-Atualizado em: 02/12/2026 — **Fase 0 aprovada**; Fase 1 em andamento (1.1 concluída, 1.2 em andamento)
+Atualizado em: 02/12/2026 — **Fase 0 aprovada**; Fase 1 em andamento (1.1 a 1.6 concluídas; falta 1.7 — backup no Google Drive)
 
 ## Fase 0 — Fundação
 | Item | Estado |
@@ -22,15 +22,21 @@ Atualizado em: 02/12/2026 — **Fase 0 aprovada**; Fase 1 em andamento (1.1 conc
 | Etapa | Estado |
 |---|---|
 | 1.1 Instalar Godot 4.7.2 + Git LFS + repositório | ✅ concluído em 02/12/2026 — Godot 4.7.2, Git 2.50.1, Git LFS 3.8.1 (checksum verificado); repositório privado `alienyx-26/portals-of-infinity` com primeiro push (commit `d9001fc`); identidade Git local `bubblytunesstories@gmail.com` |
-| 1.2 Teste de renderer | 🟡 executado no iMac: os 3 renderers passaram (Mobile 123 FPS, Forward+ 76, Compatibility 111). Abertura com cache quente ~1 s. Proposta: Médio = Mobile, Alto = Forward+, Baixo = Compatibility. Falta: aprovação do Franco e commit |
-| 1.3 Estrutura + autoloads + GUT | ⏳ |
-| 1.4 ContentRegistry | ⏳ |
-| 1.5 SaveService | ⏳ |
-| 1.6 SceneRouter + perfis + localização | ⏳ |
+| 1.2 Teste de renderer | ✅ concluído em 02/12/2026 — os 3 renderers passaram no iMac; **aceito: Médio = Mobile (123 FPS), Alto = Forward+ (76), Baixo = Compatibility (111)**; abertura ~1 s com cache (commit `96e0919`) |
+| 1.3 Estrutura + autoloads + GUT | ✅ testado no iMac em 02/12/2026: `bash tools/run_tests.sh` → TUDO OK; editor abriu (Vulkan Mobile, Radeon Pro 560X) |
+| 1.4 ContentRegistry | ✅ testado no iMac: `ContentCatalog`, `ContentLoader`, manifesto `base`, `tools/validate_content.gd`; 7 testes |
+| 1.5 SaveService | ✅ testado no iMac: envelope + checksum, escrita atômica, 2 backups, perfil, migrações, quarentena, seções órfãs, save congelado; 18 testes |
+| 1.6 SceneRouter + perfis + localização | ✅ testado no iMac: transição de portal, 4 perfis (ADR-004), pt-BR/en, menu provisório; fumaça 22/22. Troca automática de renderer fica para a Fase 8 |
 | 1.7 Backup ativo (GitHub + Google Drive) | ⏳ |
 
 ## Código
-Nenhum código do jogo foi escrito. Projeto Godot criado (`project.godot`) apenas com a cena de benchmark `tests/benchmark/renderer_probe.tscn` e o script `tools/run_renderer_probe.sh`. Ferramentas instaladas: Godot 4.7.2, Git LFS 3.8.1 (02/12/2026).
+Fundação técnica da Fase 1 escrita (sem nenhuma mecânica de jogo ainda):
+- `game/autoload/`: EventBus, Settings, ContentRegistry, SaveService, GameState, SceneRouter
+- `game/core/`: save (SaveSection, SaveStore, SaveCodec, SaveMigrator, Quarantine, ProfileData), content (ContentDef, PackManifest, ContentCatalog, ContentLoader), quality (QualityProfile), campaign (CampaignState), util (Semver)
+- `game/scenes/`: menu provisório (`boot`) e cena de teste de portal (`dev/portal_test`)
+- Testes: 33 unitários (GUT) + 22 verificações de fumaça + validação de conteúdo — **todos passando no iMac (Godot 4.7.2) em 02/12/2026**. Rodar no iMac: `bash tools/run_tests.sh`
+
+Ferramentas instaladas no iMac: Godot 4.7.2, Git LFS 3.8.1. Incluído no projeto: GUT 9.7.1 (MIT) em `addons/gut`.
 
 ## Pendências de configuração
 - Definir orçamento de Git LFS em US$ 0 no GitHub (Settings → Billing → Budgets)

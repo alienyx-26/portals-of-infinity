@@ -22,5 +22,5 @@ No Mac, o driver Metal nativo do Godot é exclusivo de Apple Silicon. No iMac In
 
 Detalhes e observações: `docs/perf/renderer-probe-imac.md`.
 
-**Decisão proposta (aguardando aprovação do Franco):** Médio = Mobile; Alto = Forward+; Baixo = Compatibility.
+**Decisão aceita (Franco, 02/12/2026):** Médio = Mobile (padrão do projeto e mínimo oficial); Alto = Forward+; Baixo = Compatibility.
 Abertura: cache frio Mobile 10 s / Forward+ 32 s; **cache quente Mobile 1,0 s / Forward+ 0,85 s** — custo só na primeira execução (pré-compilação de shaders prevista para a Fase 8).

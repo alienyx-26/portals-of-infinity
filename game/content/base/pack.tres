@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PackManifest" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/core/content/pack_manifest.gd" id="1_manifest"]
+
+[resource]
+script = ExtResource("1_manifest")
+id = "base"
+version = "0.1.0"
+display_name_key = "PACK_BASE_NAME"
+requires = {}
+load_order = 0
+steam_dlc_id = 0

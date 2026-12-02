@@ -1,0 +1,45 @@
+{
+	"envelope": {
+		"checksum_sha256": "f5ac603c453af1289a6e84bfbe060685154995c44e68f143328edf75366e458d",
+		"content_packs": {
+			"base": "0.0.1"
+		},
+		"created_at": "2026-12-01T10:00:00",
+		"format_version": 1.0,
+		"game_version": "0.0.1",
+		"playtime_seconds": 120.0,
+		"saved_at": "2026-12-01T11:00:00"
+	},
+	"sections": {
+		"campaign": {
+			"data": {
+				"chapter_id": "base:chapter.01",
+				"flags": {
+					"base:ch01_intro_seen": true
+				},
+				"location_id": "",
+				"playtime_seconds": 120.0
+			},
+			"section_version": 1.0
+		},
+		"inventory": {
+			"data": {
+				"items": [
+					{
+						"id": "base:item.crystal",
+						"qty": 3.0
+					},
+					{
+						"id": "exp1:item.relic",
+						"qty": 1.0
+					}
+				]
+			},
+			"section_version": 1.0
+		}
+	},
+	"summary": {
+		"chapter_id": "base:chapter.01",
+		"location_id": ""
+	}
+}

@@ -12,14 +12,33 @@ config_version=5
 
 config/name="Portais do Infinito"
 config/description="PORTAIS DO INFINITO — Feelink Studio"
+run/main_scene="res://game/scenes/boot/boot.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
+
+[autoload]
+
+EventBus="*res://game/autoload/event_bus.gd"
+Settings="*res://game/autoload/settings.gd"
+ContentRegistry="*res://game/autoload/content_registry.gd"
+SaveService="*res://game/autoload/save_service.gd"
+GameState="*res://game/autoload/game_state.gd"
+SceneRouter="*res://game/autoload/scene_router.gd"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 window/dpi/allow_hidpi=false
-window/vsync/vsync_mode=0
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gut/plugin.cfg")
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://game/localization/strings.pt_BR.translation", "res://game/localization/strings.en.translation")
 
 [rendering]
 

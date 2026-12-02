@@ -32,7 +32,8 @@ portais-do-infinito/
 ├── README.md
 ├── project.godot
 ├── .gitignore / .gitattributes     # Git LFS para .glb, .png, .wav, .ogg
-├── addons/                         # plugins aprovados (ex.: gut)
+├── .gutconfig.json                 # configuração dos testes automáticos
+├── addons/gut/                     # GUT 9.7.1 (testes automáticos, licença MIT)
 ├── assets/                         # arte FINAL importada (Git LFS)
 │   ├── PROVENANCE.md               # origem e licença de cada asset
 │   ├── models/{characters,creatures,props,environments}/<id>/
@@ -43,7 +44,9 @@ portais-do-infinito/
 ├── game/
 │   ├── autoload/                   # EventBus, GameState, SaveService, ContentRegistry, SceneRouter, Settings
 │   ├── core/                       # DOMÍNIO puro e testável
-│   │   ├── save/                   # SaveSection, migrations/
+│   │   ├── save/                   # SaveSection, SaveStore, SaveCodec, SaveMigrator, Quarantine, ProfileData
+│   │   ├── campaign/               # CampaignState
+│   │   ├── util/                   # Semver
 │   │   ├── content/                # ContentRegistry, PackManifest
 │   │   ├── quality/                # QualityProfile
 │   │   ├── nexus/
@@ -70,15 +73,17 @@ portais-do-infinito/
 │   │   ├── planets/<planet_id>/
 │   │   ├── combat/
 │   │   └── cinematics/
+│   ├── config/quality/             # perfis de qualidade low/medium/high/ultra (.tres)
 │   ├── ui/{components,screens,theme}/
-│   ├── shaders/
+│   ├── shaders/                    # ex.: portal_transition.gdshader
 │   └── localization/               # pt_BR, en
 ├── tests/
 │   ├── unit/                       # espelha game/core
 │   ├── fixtures/saves/             # saves congelados de cada versão
+│   ├── smoke/                      # teste de fumaça: liga o jogo e percorre o fluxo
 │   ├── simulation/                 # ex.: 100 mil giros do NEXUS
 │   └── benchmark/                  # cenas de medição de desempenho
-├── tools/                          # validate_content.gd, validate_model.gd
+├── tools/                          # run_tests.sh, run_renderer_probe.sh, validate_content.gd
 └── docs/
     ├── decisions/                  # ADR-001, ADR-002…
     ├── narrativa/                  # lore, personagens, capítulos (em construção)

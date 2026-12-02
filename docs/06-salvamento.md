@@ -2,6 +2,8 @@
 
 Status: **aprovado (02/12/2026)** · ADR relacionado: `decisions/ADR-003-formato-de-save.md`
 
+Implementação (etapa 1.5): `game/core/save/` + autoload `SaveService`. Detalhe técnico descoberto: o leitor de JSON do Godot transforma inteiros em float, por isso o checksum é calculado sobre o documento normalizado (texto → JSON → texto) e cada `deserialize()` converte tipos com `int()`/`str()`.
+
 ## 1. Objetivos
 1. Salvar com segurança campanha, personagens, inventário, equipamentos, progresso, NEXUS e conquistas.
 2. **Nunca perder o progresso do jogador**: queda de energia, travamento ou disco cheio não podem corromper o save.

@@ -15,7 +15,7 @@ Jogo independente de aventura cinematográfica (ficção científica + fantasia)
 - Engine: **Godot 4.7.2-stable** (`ADR-001`), edição padrão, sem .NET
 - Linguagem: GDScript com tipagem estática (`var hp: int`, `func f() -> void`)
 - Renderer: definido por medição no iMac (`ADR-004`); qualidade por perfis Baixo/Médio/Alto/Ultra
-- Testes: GUT, executados em modo headless
+- Testes: GUT 9.7.1 (versão para Godot 4.7.x), executados em modo headless + teste de fumaça (`tests/smoke`)
 - Modelos 3D: glTF 2.0 binário (`.glb`) exportado do Blender
 - Versionamento: git + Git LFS, repositório privado no GitHub
 
@@ -48,7 +48,9 @@ Jogo independente de aventura cinematográfica (ficção científica + fantasia)
 
 ## Comandos úteis (entregar ao Franco um por vez — o zsh junta colagens de várias linhas)
 - Abrir o editor: `godot --editor --path .`
-- Rodar testes headless: `godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit`
+- **Rodar tudo (conteúdo + testes + fumaça):** `bash tools/run_tests.sh` — deve terminar com `RESULTADO: TUDO OK`
+- Só os testes unitários: `godot --headless --path . -s res://addons/gut/gut_cmdln.gd -gconfig=res://.gutconfig.json`
+- Só validar conteúdo: `godot --headless --path . -s res://tools/validate_content.gd`
 - Importar assets sem abrir o editor: `godot --headless --import`
 - Testar um renderer: `godot --path . --rendering-method mobile` (ou `gl_compatibility`, `forward_plus`)
 
@@ -61,7 +63,7 @@ Jogo independente de aventura cinematográfica (ficção científica + fantasia)
 
 ## Definição de "etapa concluída"
 - [ ] Objetivo atingido e demonstrável
-- [ ] Testes passando
+- [ ] `bash tools/run_tests.sh` termina com `RESULTADO: TUDO OK`
 - [ ] Medição de desempenho registrada (quando aplicável)
 - [ ] `docs/STATUS.md` atualizado
 - [ ] Decisões novas registradas como ADR

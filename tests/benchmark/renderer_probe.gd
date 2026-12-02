@@ -33,6 +33,8 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	# Mede o desempenho real: sem VSync (o projeto usa VSync ligado por padrão).
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	_rng.seed = 20261202  # cena idêntica em todos os testes
 	_parse_args()
 	_build_environment()
