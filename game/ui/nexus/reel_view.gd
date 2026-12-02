@@ -18,11 +18,13 @@ var _stop_at: float = 0.0
 var _elapsed: float = 0.0
 var _target: NexusSymbolDef
 var _flash: float = 0.0
+var _flash_col: Color = Color.WHITE
+var glow: Color = Color(0, 0, 0, 0)   # borda acesa enquanto o resultado está na tela
 
 
 func _ready() -> void:
 	clip_contents = true
-	custom_minimum_size = Vector2(230, 300)
+	custom_minimum_size = Vector2(260, 340)
 
 
 func set_symbol(sym: NexusSymbolDef) -> void:
@@ -37,6 +39,7 @@ func spin_to(target: NexusSymbolDef, duration: float) -> void:
 		queue_redraw()
 		stopped.emit.call_deferred(index)
 		return
+	glow = Color(0, 0, 0, 0)
 	_spinning = true
 	_elapsed = 0.0
 	_stop_at = duration
@@ -45,7 +48,9 @@ func spin_to(target: NexusSymbolDef, duration: float) -> void:
 	set_process(true)
 
 
-func flash() -> void:
+func flash(col: Color = Color.WHITE) -> void:
+	_flash_col = col
+	glow = col
 	_flash = 1.0
 	set_process(true)
 
@@ -80,12 +85,14 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var bg := Color(0.06, 0.05, 0.12)
-	draw_rect(Rect2(Vector2.ZERO, size), bg)
-	var border: Color = Color(1.0, 0.8, 0.3) if locked else Color(0.35, 0.4, 0.7)
-	if _flash > 0.0 and _current != null:
-		border = border.lerp(GlyphDrawer.tier_color(_current.tier), _flash)
-		draw_rect(Rect2(Vector2.ZERO, size), Color(GlyphDrawer.color_for(_current), 0.18 * _flash))
+	draw_rect(Rect2(Vector2.ZERO, size), AlienyxTheme.PANEL)
+	var border: Color = AlienyxTheme.OLD_GOLD if locked else Color(AlienyxTheme.MYSTIC_VIOLET, 0.55)
+	var border_w: float = 2.0
+	if glow.a > 0.0 and not locked:
+		border = glow
+		border_w = 3.0
+	if _flash > 0.0:
+		draw_rect(Rect2(Vector2.ZERO, size), Color(_flash_col, 0.22 * _flash))
 	var cell: float = size.y / 2.0
 	var r: float = minf(size.x, cell) * 0.38
 	if _spinning:
@@ -94,12 +101,12 @@ func _draw() -> void:
 			_draw_sym(_strip[i], Vector2(size.x / 2.0, y), r, 0.55)
 	elif _current != null:
 		_draw_sym(_current, Vector2(size.x / 2.0, size.y / 2.0 + _offset), r * 1.15, 1.0)
-	draw_rect(Rect2(Vector2.ZERO, size), border, false, 3.0)
+	draw_rect(Rect2(Vector2.ZERO, size), border, false, border_w)
 	# Sombra no topo e na base para dar profundidade
 	for k: int in 12:
 		var a: float = 0.5 * (1.0 - k / 12.0)
-		draw_rect(Rect2(0, k * 3, size.x, 3), Color(0, 0, 0, a))
-		draw_rect(Rect2(0, size.y - (k + 1) * 3, size.x, 3), Color(0, 0, 0, a))
+		draw_rect(Rect2(0, k * 3, size.x, 3), Color(AlienyxTheme.OBSIDIAN, a))
+		draw_rect(Rect2(0, size.y - (k + 1) * 3, size.x, 3), Color(AlienyxTheme.OBSIDIAN, a))
 
 
 func _draw_sym(sym: NexusSymbolDef, center: Vector2, r: float, alpha: float) -> void:

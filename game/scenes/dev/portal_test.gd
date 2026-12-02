@@ -13,11 +13,11 @@ var _crystal: MeshInstance3D
 func _ready() -> void:
 	_env = Environment.new()
 	_env.background_mode = Environment.BG_COLOR
-	_env.background_color = Color(0.05, 0.08, 0.12)
+	_env.background_color = AlienyxTheme.OBSIDIAN
 	_env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	_env.fog_enabled = true
 	_env.fog_density = 0.006
-	_env.fog_light_color = Color(0.1, 0.25, 0.35)
+	_env.fog_light_color = AlienyxTheme.DEEP_COSMOS
 	var we := WorldEnvironment.new()
 	we.environment = _env
 	add_child(we)
@@ -32,7 +32,7 @@ func _ready() -> void:
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(40, 40)
 	var ground_mat := StandardMaterial3D.new()
-	ground_mat.albedo_color = Color(0.12, 0.16, 0.22)
+	ground_mat.albedo_color = Color("#1E2036")
 	plane.material = ground_mat
 	ground.mesh = plane
 	add_child(ground)
@@ -42,9 +42,9 @@ func _ready() -> void:
 	prism.size = Vector3(1.5, 3.0, 1.5)
 	_crystal.mesh = prism
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.3, 0.9, 1.0)
+	mat.albedo_color = AlienyxTheme.ANCIENT_LIGHT
 	mat.emission_enabled = true
-	mat.emission = Color(0.2, 0.8, 1.0)
+	mat.emission = AlienyxTheme.MYSTIC_VIOLET
 	mat.emission_energy_multiplier = 2.5
 	_crystal.material_override = mat
 	_crystal.position = Vector3(0, 1.6, 0)
@@ -58,6 +58,7 @@ func _ready() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	var box := VBoxContainer.new()
+	box.theme = AlienyxTheme.get_theme()   # CanvasLayer interrompe a herança do tema
 	box.position = Vector2(40, 40)
 	layer.add_child(box)
 	_title = Label.new()

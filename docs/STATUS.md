@@ -64,3 +64,13 @@ Ferramentas instaladas no iMac: Godot 4.7.2, Git LFS 3.8.1. Incluído no projeto
 - Definir orçamento de Git LFS em US$ 0 no GitHub (Settings → Billing → Budgets)
 - Confirmar 2FA na conta alienyx-26
 - Token do GitHub sem data de expiração: considerar trocar por validade de 1 ano
+
+## 02/12/2026 — Primeiro teste de diversão do NEXUS (Franco, no iMac)
+- Vontade de continuar girando: **sim** ("dá vontade de ficar jogando").
+- Ritmo da animação: **excelente**.
+- Clareza das recompensas: **confusa** → corrigido no mesmo dia:
+  - cada prêmio vira uma linha com "o que ganhou" + "o que isso faz / quanto tem agora";
+  - giro sem prêmio mostra quanto a ressonância subiu e o que acontece em 100%;
+  - suspense curto antes de revelar Raro/Lendário; cristais "entram" no contador;
+  - novo painel **Recursos**; botão de trava diz "Travar · 1 cristal".
+- Visual: paleta e fontes oficiais (doc 13) aplicadas em todas as telas; texto nítido em Retina (HiDPI ligado, 3D limitado a ~1920 px de largura).

@@ -16,6 +16,8 @@ var restart_required: bool = false
 
 
 func _ready() -> void:
+	get_tree().root.theme = AlienyxTheme.get_theme()
+	get_tree().root.size_changed.connect(_apply_3d_scale)
 	_load_profiles()
 	_load()
 	apply_locale(locale)
@@ -51,6 +53,7 @@ func apply_quality(profile_id: String, persist: bool = true) -> void:
 	if p == null:
 		return
 	p.apply_to_viewport(get_viewport())
+	_apply_3d_scale()
 	# O renderer só muda ao reiniciar. A troca automática entra na Fase 8 (docs/10).
 	restart_required = p.renderer != QualityProfile.current_rendering_method()
 	if restart_required:
@@ -58,6 +61,18 @@ func apply_quality(profile_id: String, persist: bool = true) -> void:
 	EventBus.quality_changed.emit(quality_id)
 	if persist:
 		save()
+
+
+## Com HiDPI ligado, a janela pode ter 4K de pixels reais. O 2D (texto) aproveita a nitidez,
+## mas o 3D é limitado a ~1920 px de largura para não pesar na GPU (ADR-004).
+func _apply_3d_scale() -> void:
+	var p: QualityProfile = current_profile()
+	if p == null:
+		return
+	var width: float = float(maxi(get_viewport().get_visible_rect().size.x, 1))
+	var phys: float = float(maxi(DisplayServer.window_get_size().x, 1))
+	var factor: float = clampf(1920.0 / phys, 0.5, 1.0) if phys > width else 1.0
+	get_viewport().scaling_3d_scale = p.scaling_3d_scale * factor
 
 
 func save() -> void:

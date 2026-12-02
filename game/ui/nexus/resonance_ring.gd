@@ -10,7 +10,7 @@ var _pulse: float = 0.0
 
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(190, 190)
+	custom_minimum_size = Vector2(220, 220)
 
 
 func set_value(v: float, cap: float, is_charged: bool) -> void:
@@ -31,15 +31,15 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var c: Vector2 = size / 2.0
 	var r: float = minf(size.x, size.y) * 0.42
-	draw_arc(c, r, 0.0, TAU, 64, Color(0.15, 0.15, 0.25), 14.0, true)
+	draw_arc(c, r, 0.0, TAU, 64, AlienyxTheme.DEEP_COSMOS, 14.0, true)
 	var frac: float = clampf(_shown / maxf(capacity, 1.0), 0.0, 1.0)
-	var col: Color = Color(0.35, 0.8, 1.0).lerp(Color(1.0, 0.75, 0.3), frac)
+	var col: Color = AlienyxTheme.ANCIENT_LIGHT.lerp(AlienyxTheme.GOLD_LIGHT, frac)
 	if charged:
-		col = Color(1.0, 0.8, 0.35, 0.75 + 0.25 * sin(_pulse))
+		col = Color(AlienyxTheme.GOLD_LIGHT, 0.75 + 0.25 * sin(_pulse))
 		frac = 1.0
 	if frac > 0.0:
 		draw_arc(c, r, -PI / 2.0, -PI / 2.0 + TAU * frac, 64, col, 14.0, true)
-	var font: Font = get_theme_default_font()
+	var font: Font = AlienyxTheme.text_font(650)   # Orbitron desenha o zero cortado (parece Ø)
 	var txt: String = "%d%%" % int(round(frac * 100.0))
 	var fs: int = 34
 	var ts: Vector2 = font.get_string_size(txt, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)

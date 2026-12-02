@@ -119,3 +119,26 @@ RES_SCRAP,Sucata,Scrap
 RES_ALLOY,Liga Estelar,Star Alloy
 RES_BIOSAMPLE,Amostra Biológica,Biosample
 RES_RELIC_FRAGMENT,Fragmento de Relíquia,Relic Fragment
+REWARD_GAIN,+%d %s,+%d %s
+REWARD_HINT_CRYSTAL,Agora você tem %d. Use 1 cristal para travar uma roda.,You now have %d. Spend 1 crystal to lock a reel.
+REWARD_HINT_RESOURCE,Agora você tem %d. Material para melhorar a nave e a equipe (próximas fases).,You now have %d. Material to upgrade the ship and crew (coming in later phases).
+REWARD_HINT_ITEM,Agora você tem %d. Guardado no inventário (próximas fases).,You now have %d. Stored in your inventory (coming in later phases).
+REWARD_HINT_DECIPHER,Esse símbolo agora aparece revelado nas rodas.,This symbol now appears revealed on the reels.
+REWARD_HINT_COORDINATES,Um novo destino na rede de portais (próximas fases).,A new destination in the portal network (coming in later phases).
+REWARD_HINT_EVENT,Um novo momento da história foi liberado (próximas fases).,A new story moment has been unlocked (coming in later phases).
+REWARD_HINT_BOND,A tripulação fica mais unida (próximas fases).,Your crew grows closer (coming in later phases).
+REWARD_HINT_TACTICAL,Um bônus guardado para o próximo combate (próximas fases).,A bonus saved for your next battle (coming in later phases).
+REWARD_HINT_LEGENDARY_CHARGE,O próximo giro trará um resultado Lendário garantido.,Your next spin will bring a guaranteed Legendary result.
+NEXUS_YOU_GOT,VOCÊ GANHOU,YOU GOT
+NEXUS_CODEX_PROGRESS,Códice: %d de %d combinações descobertas,Codex: %d of %d combinations discovered
+NEXUS_MILESTONE_HINT,Marco de %d descobertas. Bônus extra:,%d-discovery milestone. Extra bonus:
+NEXUS_RES_GAIN,Ressonância +%d%%,Resonance +%d%%
+NEXUS_RES_HINT,Agora em %d%%. Em 100%% o próximo giro é garantido (Raro ou melhor).,Now at %d%%. At 100%% your next spin is guaranteed (Rare or better).
+NEXUS_RES_FULL,Ressonância cheia! O próximo giro é garantido.,Resonance full! Your next spin is guaranteed.
+NEXUS_LOCK_COST,Travar · 1 cristal,Lock · 1 crystal
+NEXUS_RESOURCES,Recursos,Resources
+NEXUS_RESOURCES_EXPLAIN,"Tudo o que o NEXUS já te deu. Energia é gasta para girar; cristais, para travar rodas. Os outros recursos serão usados nas próximas fases.",Everything the NEXUS has given you. Energy is spent to spin; crystals to lock reels. Other resources will be used in later phases.
+NEXUS_RESOURCES_EMPTY,Ainda nada além de energia e cristais. Continue sintonizando!,Nothing besides energy and crystals yet. Keep tuning!
+NEXUS_RES_WORLDS,Coordenadas de mundos,World coordinates
+NEXUS_RES_BONDS,Vínculos da tripulação,Crew bonds
+NEXUS_RES_TACTICAL,Bônus de combate guardados,Saved battle bonuses

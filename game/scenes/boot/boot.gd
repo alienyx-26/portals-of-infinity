@@ -36,9 +36,10 @@ func _process(_delta: float) -> void:
 
 
 func _build() -> void:
+	theme = AlienyxTheme.get_theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var bg := ColorRect.new()
-	bg.color = Color(0.04, 0.03, 0.1)
+	bg.color = AlienyxTheme.OBSIDIAN
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
@@ -69,9 +70,11 @@ func _build() -> void:
 	# Título em estilo de logotipo: "ALIENYX" grande, "BEYOND THE GATE" menor abaixo.
 	_title = _label(box, 72, HORIZONTAL_ALIGNMENT_CENTER)
 	_title_tagline = _label(box, 26, HORIZONTAL_ALIGNMENT_CENTER)
-	_title_tagline.modulate = Color(0.45, 0.85, 1.0)
+	_title_tagline.add_theme_color_override("font_color", AlienyxTheme.OLD_GOLD)
+	_title_tagline.add_theme_font_override("font", AlienyxTheme.title_font(500))
+	_title.add_theme_font_override("font", AlienyxTheme.title_font(900))
 	_subtitle = _label(box, 20, HORIZONTAL_ALIGNMENT_CENTER)
-	_subtitle.modulate = Color(0.7, 0.8, 1.0)
+	_subtitle.add_theme_color_override("font_color", AlienyxTheme.TEXT_DIM)
 	_title.visible = not has_art
 	_title_tagline.visible = not has_art
 	box.add_child(HSeparator.new())
@@ -108,7 +111,7 @@ func _build() -> void:
 
 	_status = _label(box, 18, HORIZONTAL_ALIGNMENT_CENTER)
 	_info = _label(box, 16, HORIZONTAL_ALIGNMENT_CENTER)
-	_info.modulate = Color(0.6, 0.6, 0.7)
+	_info.add_theme_color_override("font_color", AlienyxTheme.TEXT_DIM)
 
 
 func _refresh_texts() -> void:

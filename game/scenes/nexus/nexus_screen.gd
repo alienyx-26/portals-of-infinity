@@ -19,7 +19,11 @@ var _status_label: Label
 var _result_title: Label
 var _result_tier: Label
 var _result_lore: Label
-var _result_rewards: Label
+var _result_rewards: VBoxContainer
+var _you_got: Label
+var _res_before: int = 0
+var _res_before_spin: int = 0
+var _shown_crystals: int = 0
 var _spin_button: Button
 var _overlay: PanelContainer
 var _backdrop: ColorRect
@@ -43,9 +47,10 @@ func _ready() -> void:
 # ------------------------------------------------------------------ montagem
 
 func _build() -> void:
+	theme = AlienyxTheme.get_theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var bg := ColorRect.new()
-	bg.color = Color(0.03, 0.02, 0.08)
+	bg.color = AlienyxTheme.OBSIDIAN
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
@@ -73,16 +78,19 @@ func _build() -> void:
 	var title := _label(top, 40)
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title.text = "NEXUS"
-	title.modulate = Color(0.75, 0.6, 1.0)
+	title.add_theme_font_override("font", AlienyxTheme.title_font(800))
+	title.add_theme_color_override("font_color", AlienyxTheme.VIOLET_LIGHT)
 	_freq_label = _label(top, 22)
+	_freq_label.add_theme_color_override("font_color", AlienyxTheme.TEXT_DIM)
 	_freq_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_freq_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_energy_label = _label(top, 24)
 	_energy_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_energy_label.modulate = Color(0.4, 0.9, 1.0)
+	_energy_label.add_theme_color_override("font_color", AlienyxTheme.ANCIENT_LIGHT)
 	_crystal_label = _label(top, 24)
 	_crystal_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_crystal_label.modulate = Color(0.8, 0.55, 1.0)
+	_crystal_label.add_theme_color_override("font_color", AlienyxTheme.VIOLET_LIGHT)
+	_crystal_label.pivot_offset = Vector2(60, 16)
 
 	# Centro: ressonância | rolos | resultado
 	var center := HBoxContainer.new()
@@ -95,6 +103,7 @@ func _build() -> void:
 	left.alignment = BoxContainer.ALIGNMENT_CENTER
 	center.add_child(left)
 	var res_title := _label(left, 20, HORIZONTAL_ALIGNMENT_CENTER)
+	res_title.add_theme_color_override("font_color", AlienyxTheme.TEXT_DIM)
 	res_title.set_meta("tr_key", "NEXUS_RESONANCE")
 	_ring = ResonanceRing.new()
 	left.add_child(_ring)
@@ -122,26 +131,33 @@ func _build() -> void:
 		_reels.append(rv)
 		var lb := Button.new()
 		lb.toggle_mode = true
-		lb.custom_minimum_size = Vector2(230, 44)
+		lb.custom_minimum_size = Vector2(260, 48)
+		lb.add_theme_font_size_override("font_size", 19)
 		lb.toggled.connect(_on_lock_toggled.bind(i))
 		locks_row.add_child(lb)
 		_lock_buttons.append(lb)
 
 	var right := VBoxContainer.new()
-	right.custom_minimum_size = Vector2(460, 0)
+	right.custom_minimum_size = Vector2(520, 0)
 	right.alignment = BoxContainer.ALIGNMENT_CENTER
 	right.add_theme_constant_override("separation", 10)
 	center.add_child(right)
-	_result_tier = _label(right, 20, HORIZONTAL_ALIGNMENT_LEFT, 460)
-	_result_title = _label(right, 34, HORIZONTAL_ALIGNMENT_LEFT, 460)
-	_result_lore = _label(right, 18, HORIZONTAL_ALIGNMENT_LEFT, 460)
-	_result_lore.modulate = Color(0.75, 0.75, 0.85)
-	_result_rewards = _label(right, 20, HORIZONTAL_ALIGNMENT_LEFT, 460)
-	_result_rewards.modulate = Color(1.0, 0.9, 0.6)
+	_result_tier = _label(right, 20, HORIZONTAL_ALIGNMENT_LEFT, 520)
+	_result_tier.add_theme_font_override("font", AlienyxTheme.title_font(700))
+	_result_title = _label(right, 38, HORIZONTAL_ALIGNMENT_LEFT, 520)
+	_result_title.add_theme_font_override("font", AlienyxTheme.text_font(650))
+	_result_lore = _label(right, 19, HORIZONTAL_ALIGNMENT_LEFT, 520)
+	_result_lore.add_theme_color_override("font_color", AlienyxTheme.TEXT_DIM)
+	_you_got = _label(right, 16)
+	_you_got.add_theme_font_override("font", AlienyxTheme.title_font(700))
+	_you_got.add_theme_color_override("font_color", AlienyxTheme.OLD_GOLD)
+	_result_rewards = VBoxContainer.new()
+	_result_rewards.add_theme_constant_override("separation", 10)
+	right.add_child(_result_rewards)
 
 	# Barra inferior
 	_status_label = _label(col, 22, HORIZONTAL_ALIGNMENT_CENTER)
-	_status_label.modulate = Color(1.0, 0.85, 0.45)
+	_status_label.add_theme_color_override("font_color", AlienyxTheme.GOLD_LIGHT)
 	var bottom := HBoxContainer.new()
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
 	bottom.add_theme_constant_override("separation", 20)
@@ -150,6 +166,7 @@ func _build() -> void:
 	_spin_button = _button(bottom, "NEXUS_SPIN", _on_spin)
 	_spin_button.custom_minimum_size = Vector2(360, 72)
 	_spin_button.add_theme_font_size_override("font_size", 30)
+	_button(bottom, "NEXUS_RESOURCES", _show_resources).custom_minimum_size = Vector2(220, 56)
 	_button(bottom, "NEXUS_ODDS", _show_odds).custom_minimum_size = Vector2(260, 56)
 	if OS.is_debug_build():
 		_button(bottom, "NEXUS_DEV_ENERGY", func() -> void:
@@ -178,7 +195,7 @@ func _build() -> void:
 
 	# Painel sobreposto (Códice / Leituras): fundo escurecido + painel opaco
 	_backdrop = ColorRect.new()
-	_backdrop.color = Color(0, 0, 0, 0.7)
+	_backdrop.color = Color(AlienyxTheme.OBSIDIAN, 0.85)
 	_backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_backdrop.visible = false
 	add_child(_backdrop)
@@ -188,13 +205,6 @@ func _build() -> void:
 	_backdrop.add_child(center_box)
 	_overlay = PanelContainer.new()
 	_overlay.custom_minimum_size = Vector2(1100, 780)
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.07, 0.06, 0.14)
-	style.border_color = Color(0.45, 0.4, 0.85)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(10)
-	style.set_content_margin_all(28)
-	_overlay.add_theme_stylebox_override("panel", style)
 	center_box.add_child(_overlay)
 	var ov := VBoxContainer.new()
 	ov.add_theme_constant_override("separation", 12)
@@ -202,6 +212,7 @@ func _build() -> void:
 	var ov_top := HBoxContainer.new()
 	ov.add_child(ov_top)
 	_overlay_title = _label(ov_top, 32)
+	_overlay_title.add_theme_font_override("font", AlienyxTheme.title_font(700))
 	_overlay_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_button(ov_top, "MENU_BACK", func() -> void: _backdrop.visible = false).custom_minimum_size = Vector2(160, 48)
 	_overlay_body = RichTextLabel.new()
@@ -217,12 +228,15 @@ func _build() -> void:
 func _on_spin() -> void:
 	if busy or freq_id == "":
 		return
+	_res_before_spin = GameState.nexus.resonance
+	_shown_crystals = GameState.wallet.crystals
 	var r: NexusSpinResult = machine.spin(freq_id, lock_index)
 	if not r.ok:
 		_status_label.text = tr("NEXUS_NO_ENERGY") if r.error == "no_energy" else tr("NEXUS_CANNOT_LOCK")
 		return
 	busy = true
 	_pending = r
+	_res_before = _res_before_spin
 	_stopped_count = 0
 	_spin_button.disabled = true
 	_status_label.text = tr("NEXUS_GUARANTEED") if r.forced_reason == "resonance" else \
@@ -230,17 +244,25 @@ func _on_spin() -> void:
 	_result_title.text = "…"
 	_result_tier.text = ""
 	_result_lore.text = ""
-	_result_rewards.text = ""
+	_clear_rewards()
 	for i: int in _reels.size():
 		_reels[i].locked = i == r.lock_index
 		_reels[i].spin_to(ContentRegistry.get_def(r.reels[i]) as NexusSymbolDef, SPIN_DURATIONS[i])
-	_refresh_hud()
+	_refresh_hud(true)
 
 
 func _on_reel_stopped(_index: int) -> void:
 	_stopped_count += 1
 	if _stopped_count < _reels.size():
 		return
+	var tier: int = -1
+	if _pending.combo_id != "":
+		tier = (ContentRegistry.get_def(_pending.combo_id) as NexusComboDef).tier
+	if tier >= NexusTypes.Tier.RARE:
+		# Suspense curto: as rodas acendem antes da revelação.
+		for rv: ReelView in _reels:
+			rv.flash(GlyphDrawer.tier_color(tier))
+		await get_tree().create_timer(0.45).timeout
 	_show_result(_pending)
 	busy = false
 	_spin_button.disabled = false
@@ -250,7 +272,8 @@ func _on_reel_stopped(_index: int) -> void:
 		_reels[i].locked = false
 	SaveService.save_campaign(SaveService.AUTOSAVE_SLOT)
 	SaveService.save_profile()
-	_refresh_hud()
+	_refresh_hud(true)
+	_animate_crystals()
 
 
 func _on_lock_toggled(pressed: bool, index: int) -> void:
@@ -272,31 +295,84 @@ func _on_lock_toggled(pressed: bool, index: int) -> void:
 # ------------------------------------------------------------------ exibição
 
 func _show_result(r: NexusSpinResult) -> void:
-	var lines: PackedStringArray = PackedStringArray()
+	_clear_rewards()
+	var freq: NexusFrequencyDef = machine.frequency(freq_id)
 	if r.combo_id == "":
 		_result_title.text = tr("NEXUS_NOTHING")
 		_result_tier.text = ""
 		_result_lore.text = tr("NEXUS_NOTHING_LORE")
+		var cap: float = maxf(float(GameState.nexus_rules.resonance_capacity), 1.0)
+		var now_pct: int = int(round(GameState.nexus.resonance / cap * 100.0))
+		var gain: int = maxi(0, now_pct - int(round(_res_before / cap * 100.0)))
+		if machine.next_forced_reason() == "resonance":
+			_add_row(tr("NEXUS_RES_FULL"), "", AlienyxTheme.GOLD_LIGHT)
+		else:
+			_add_row(tr("NEXUS_RES_GAIN") % gain, tr("NEXUS_RES_HINT") % now_pct, AlienyxTheme.ANCIENT_LIGHT)
 	else:
 		var combo: NexusComboDef = ContentRegistry.get_def(r.combo_id) as NexusComboDef
+		var tcol: Color = GlyphDrawer.tier_color(combo.tier)
 		_result_title.text = tr(combo.name_key)
-		_result_tier.text = tr("NEXUS_TIER_" + NexusTypes.tier_name(combo.tier).to_upper())
-		_result_tier.modulate = GlyphDrawer.tier_color(combo.tier)
+		_result_title.add_theme_color_override("font_color", tcol if combo.tier >= NexusTypes.Tier.RARE else AlienyxTheme.ANCIENT_LIGHT)
+		_result_tier.text = tr("NEXUS_TIER_" + NexusTypes.tier_name(combo.tier).to_upper()).to_upper()
+		_result_tier.add_theme_color_override("font_color", tcol)
 		_result_lore.text = tr(combo.lore_key)
+		_you_got.text = tr("NEXUS_YOU_GOT")
+		_you_got.visible = true
 		for reward: Dictionary in r.rewards:
-			lines.append("• " + reward_text(reward))
-		for i: int in _reels.size():
-			_reels[i].flash()
+			var d: Dictionary = NexusRewardText.describe(reward, GameState.wallet)
+			_add_row(d.title, d.hint, d.color)
+		for rv: ReelView in _reels:
+			rv.flash(tcol)
 		_celebrate(combo.tier)
-	if r.first_in_codex:
-		lines.append("★ " + tr("NEXUS_NEW_DISCOVERY"))
+	if r.first_in_codex and freq != null:
+		_add_row(tr("NEXUS_NEW_DISCOVERY"), tr("NEXUS_CODEX_PROGRESS") % [machine.discovered_count(freq), freq.combos.size()], AlienyxTheme.GOLD_LIGHT)
 	for m: Dictionary in r.milestones_reached:
-		lines.append("✦ " + tr("NEXUS_MILESTONE"))
+		_add_row(tr("NEXUS_MILESTONE"), tr("NEXUS_MILESTONE_HINT") % int(m.get("required", 0)), AlienyxTheme.GOLD_LIGHT)
 		for reward: Dictionary in m.get("rewards", []):
-			lines.append("   • " + reward_text(reward))
+			var d: Dictionary = NexusRewardText.describe(reward, GameState.wallet)
+			_add_row(d.title, d.hint, d.color)
 	if r.lock_refunded:
-		lines.append(tr("NEXUS_LOCK_REFUNDED"))
-	_result_rewards.text = "\n".join(lines)
+		_add_row(tr("NEXUS_LOCK_REFUNDED"), "", AlienyxTheme.TEXT_DIM)
+	_reveal_rows()
+
+
+func _clear_rewards() -> void:
+	_you_got.visible = false
+	_result_title.remove_theme_color_override("font_color")
+	for c: Node in _result_rewards.get_children():
+		c.queue_free()
+
+
+## Uma linha de recompensa: barra colorida + "o que ganhou" + "o que isso faz".
+func _add_row(title: String, hint: String, col: Color) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	row.modulate.a = 0.0
+	var bar := ColorRect.new()
+	bar.color = col
+	bar.custom_minimum_size = Vector2(5, 0)
+	row.add_child(bar)
+	var txt := VBoxContainer.new()
+	txt.add_theme_constant_override("separation", 2)
+	row.add_child(txt)
+	var t := _label(txt, 24, HORIZONTAL_ALIGNMENT_LEFT, 480)
+	t.text = title
+	t.add_theme_font_override("font", AlienyxTheme.text_font(650))
+	t.add_theme_color_override("font_color", col)
+	if hint != "":
+		var h := _label(txt, 17, HORIZONTAL_ALIGNMENT_LEFT, 480)
+		h.text = hint
+		h.add_theme_color_override("font_color", AlienyxTheme.TEXT_DIM)
+	_result_rewards.add_child(row)
+
+
+func _reveal_rows() -> void:
+	var delay: float = 0.0
+	for row: Node in _result_rewards.get_children():
+		var tw: Tween = create_tween()
+		tw.tween_interval(delay)
+		tw.tween_property(row, "modulate:a", 1.0, 0.25)
+		delay += 0.14
 
 
 func _celebrate(tier: int) -> void:
@@ -306,33 +382,8 @@ func _celebrate(tier: int) -> void:
 	_particles.restart()
 	if tier >= NexusTypes.Tier.RARE:
 		var c: Color = GlyphDrawer.tier_color(tier)
-		_flash_rect.color = Color(c, 0.35 if tier == NexusTypes.Tier.LEGENDARY else 0.2)
+		_flash_rect.color = Color(c, 0.3 if tier == NexusTypes.Tier.LEGENDARY else 0.16)
 		create_tween().tween_property(_flash_rect, "color:a", 0.0, 0.8)
-
-
-func reward_text(reward: Dictionary) -> String:
-	var type: String = str(reward.get("type", ""))
-	var target: String = str(reward.get("target", ""))
-	var amount: int = int(reward.get("amount", 1))
-	match type:
-		"resource", "item":
-			return tr("REWARD_RESOURCE") % [tr("RES_" + target.to_upper()), amount]
-		"crystal":
-			return tr("REWARD_CRYSTAL") % amount
-		"coordinates":
-			return tr("REWARD_COORDINATES")
-		"event":
-			return tr("REWARD_EVENT")
-		"bond":
-			return tr("REWARD_BOND")
-		"tactical_resonance":
-			return tr("REWARD_TACTICAL")
-		"decipher":
-			var s: NexusSymbolDef = ContentRegistry.get_def(target) as NexusSymbolDef
-			return tr("REWARD_DECIPHER") % (tr(s.name_key) if s != null else target)
-		"legendary_charge":
-			return tr("REWARD_LEGENDARY_CHARGE")
-	return type
 
 
 func _refresh_all() -> void:
@@ -356,13 +407,71 @@ func _refresh_all() -> void:
 	_refresh_hud()
 
 
-func _refresh_hud() -> void:
+func _refresh_hud(keep_crystals: bool = false) -> void:
 	_energy_label.text = "%s: %d" % [tr("NEXUS_ENERGY"), GameState.wallet.energy]
-	_crystal_label.text = "%s: %d" % [tr("NEXUS_CRYSTALS"), GameState.wallet.crystals]
+	if not keep_crystals:
+		_shown_crystals = GameState.wallet.crystals
+	_set_crystal_text(_shown_crystals)
 	_ring.set_value(GameState.nexus.resonance, GameState.nexus_rules.resonance_capacity, machine.next_forced_reason() != "")
 	for i: int in _lock_buttons.size():
-		_lock_buttons[i].text = tr("NEXUS_LOCKED") if i == lock_index else "%s (1 ◆)" % tr("NEXUS_LOCK")
+		_lock_buttons[i].text = tr("NEXUS_LOCKED") if i == lock_index else tr("NEXUS_LOCK_COST")
 		_lock_buttons[i].disabled = busy or (not machine.can_lock(freq_id) and i != lock_index)
+
+
+func _set_crystal_text(v: int) -> void:
+	_crystal_label.text = "%s: %d" % [tr("NEXUS_CRYSTALS"), v]
+
+
+## Os cristais ganhos "entram" no contador, para o jogador ver para onde foram.
+func _animate_crystals() -> void:
+	var target: int = GameState.wallet.crystals
+	if target == _shown_crystals:
+		return
+	var from: int = _shown_crystals
+	_shown_crystals = target
+	var tw: Tween = create_tween()
+	tw.tween_method(func(v: float) -> void: _set_crystal_text(int(round(v))), float(from), float(target), 0.6)
+	if target < from:
+		return
+	var pulse: Tween = create_tween()
+	pulse.tween_property(_crystal_label, "scale", Vector2(1.25, 1.25), 0.15)
+	pulse.tween_property(_crystal_label, "scale", Vector2.ONE, 0.3)
+
+
+func _show_resources() -> void:
+	var w: Wallet = GameState.wallet
+	var t: PackedStringArray = PackedStringArray()
+	t.append(tr("NEXUS_RESOURCES_EXPLAIN"))
+	t.append("")
+	t.append("[b]%s[/b]  %d" % [tr("NEXUS_ENERGY"), w.energy])
+	t.append("[b]%s[/b]  %d" % [tr("NEXUS_CRYSTALS"), w.crystals])
+	var other: int = 0
+	var bonds: int = 0
+	var tactical: int = 0
+	for key: String in w.resources.keys():
+		var n: int = int(w.resources[key])
+		if key.begins_with("bond:"):
+			bonds += n
+		elif key.begins_with("tactical:"):
+			tactical += n
+		else:
+			var id: String = key.trim_prefix("item:")
+			t.append("[b]%s[/b]  %d" % [tr("RES_" + id.to_upper()), n])
+			other += 1
+	var worlds: int = 0
+	for f: String in GameState.campaign.flags.keys():
+		if f.begins_with("coordinates:"):
+			worlds += 1
+	if worlds > 0:
+		t.append("[b]%s[/b]  %d" % [tr("NEXUS_RES_WORLDS"), worlds])
+	if bonds > 0:
+		t.append("[b]%s[/b]  %d" % [tr("NEXUS_RES_BONDS"), bonds])
+	if tactical > 0:
+		t.append("[b]%s[/b]  %d" % [tr("NEXUS_RES_TACTICAL"), tactical])
+	if other + worlds + bonds + tactical == 0:
+		t.append("")
+		t.append("[i]%s[/i]" % tr("NEXUS_RESOURCES_EMPTY"))
+	_open_overlay(tr("NEXUS_RESOURCES"), "\n".join(t))
 
 
 func _show_codex() -> void:
@@ -431,7 +540,7 @@ func _button(parent: Control, key: String, on_pressed: Callable) -> Button:
 	var b := Button.new()
 	b.set_meta("tr_key", key)
 	b.text = tr(key)
-	b.add_theme_font_size_override("font_size", 22)
+	b.add_theme_font_size_override("font_size", 21)
 	b.pressed.connect(on_pressed)
 	parent.add_child(b)
 	return b

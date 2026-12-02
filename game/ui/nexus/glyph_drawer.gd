@@ -3,18 +3,17 @@
 class_name GlyphDrawer
 extends RefCounted
 
+## Tons dessaturados derivados da paleta oficial (doc 13): distinguíveis, mas sem neon.
 const CATEGORY_COLORS: Array[Color] = [
-	Color(1.0, 0.45, 0.3),   # guerreiro
-	Color(0.45, 0.95, 0.5),  # criatura
-	Color(0.85, 0.9, 1.0),   # arma
-	Color(1.0, 0.8, 0.3),    # artefato
-	Color(0.75, 0.45, 1.0),  # cristal
-	Color(0.3, 0.9, 1.0),    # energia
-	Color(0.4, 0.6, 1.0),    # portal
-	Color(1.0, 0.4, 0.85),   # poder
+	Color("#D9967A"),   # guerreiro (cobre)
+	Color("#93C4A4"),   # criatura (sálvia)
+	Color("#C9D3E6"),   # arma (aço claro)
+	Color("#C9AD72"),   # artefato (ouro antigo)
+	Color("#A391E8"),   # cristal (violeta)
+	Color("#A7C9E8"),   # energia (Ancient Light)
+	Color("#8AA4E6"),   # portal (azul cósmico)
+	Color("#C995C6"),   # poder (ametista)
 ]
-const TIER_COLORS: Array[Color] = [
-	Color(0.75, 0.78, 0.85), Color(0.4, 0.9, 0.6), Color(0.45, 0.7, 1.0), Color(1.0, 0.75, 0.25)]
 
 
 static func color_for(sym: NexusSymbolDef) -> Color:
@@ -22,7 +21,7 @@ static func color_for(sym: NexusSymbolDef) -> Color:
 
 
 static func tier_color(tier: int) -> Color:
-	return TIER_COLORS[tier] if tier >= 0 and tier < TIER_COLORS.size() else Color(0.6, 0.6, 0.65)
+	return AlienyxTheme.tier_color(tier)
 
 
 ## Desenha o glifo centrado em `c` com raio `r`. `deciphered=false` desenha o glifo apagado.
