@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="NexusComboDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_combo_def.gd" id="1_flngm"]
+
+[resource]
+script = ExtResource("1_flngm")
+pattern = PackedStringArray("sym:base:nexus.sym.eye", "any", "sym:base:nexus.sym.eye")
+priority = 100
+tier = 3
+rewards = Array[Dictionary]([{
+"amount": 1,
+"target": "base:planet.hidden_01",
+"type": "coordinates"
+}, {
+"amount": 1,
+"target": "base:nexus_awakening",
+"type": "event"
+}, {
+"amount": 1,
+"target": "base:nexus.sym.crown",
+"type": "decipher"
+}])
+name_key = "NEXUS_COMBO_AWAKENING"
+lore_key = "NEXUS_COMBO_AWAKENING_LORE"
+hint_key = "NEXUS_COMBO_AWAKENING_HINT"
+id = "nexus.combo.awakening"

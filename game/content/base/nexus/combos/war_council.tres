@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NexusComboDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_combo_def.gd" id="1_32a8y"]
+
+[resource]
+script = ExtResource("1_32a8y")
+pattern = PackedStringArray("cat:warrior", "cat:weapon", "cat:power")
+priority = 70
+tier = 2
+rewards = Array[Dictionary]([{
+"amount": 1,
+"target": "first_strike",
+"type": "tactical_resonance"
+}, {
+"amount": 1,
+"target": "crew_cohesion",
+"type": "bond"
+}])
+name_key = "NEXUS_COMBO_WAR_COUNCIL"
+lore_key = "NEXUS_COMBO_WAR_COUNCIL_LORE"
+id = "nexus.combo.war_council"

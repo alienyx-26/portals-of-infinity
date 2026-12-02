@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NexusComboDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_combo_def.gd" id="1_wcvvc"]
+
+[resource]
+script = ExtResource("1_wcvvc")
+pattern = PackedStringArray("$a", "any", "$a")
+priority = 15
+rewards = Array[Dictionary]([{
+"amount": 1,
+"target": "scrap",
+"type": "resource"
+}, {
+"amount": 1,
+"target": "biosample",
+"type": "resource"
+}])
+name_key = "NEXUS_COMBO_MIRROR"
+lore_key = "NEXUS_COMBO_MIRROR_LORE"
+id = "nexus.combo.mirror"

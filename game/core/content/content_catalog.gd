@@ -114,6 +114,8 @@ func validate() -> PackedStringArray:
 				errors.append("'%s' referencia '%s' sem namespace de pacote" % [fid, ref])
 			elif not _defs.has(ref):
 				errors.append("'%s' referencia '%s', que não existe" % [fid, ref])
+		for e: String in d.validate(self):
+			errors.append("'%s': %s" % [fid, e])
 	return errors
 
 

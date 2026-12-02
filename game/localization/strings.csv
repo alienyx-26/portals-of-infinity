@@ -18,3 +18,104 @@ SAVE_OK,Jogo salvo no espaço %d.,Game saved to slot %d.
 SAVE_FAILED,Falha ao salvar: %s,Save failed: %s
 LOAD_OK,Jogo carregado do espaço %d (%s).,Game loaded from slot %d (%s).
 PORTAL_TEST_TITLE,Do outro lado do portal,On the other side of the portal
+NEXUS_SYM_VANGUARD,Vanguarda,Vanguard
+NEXUS_SYM_VANGUARD_LORE,Os primeiros a cruzar o limiar sempre vão à frente.,The first to cross the threshold always lead the way.
+NEXUS_SYM_SENTINEL,Sentinela,Sentinel
+NEXUS_SYM_SENTINEL_LORE,Guardiões que nunca dormem entre os mundos.,Guardians who never sleep between worlds.
+NEXUS_SYM_DRAKEL,Drakel,Drakel
+NEXUS_SYM_DRAKEL_LORE,"Predador de asas finas, visto em céus de três sóis.",A thin-winged predator seen under skies of three suns.
+NEXUS_SYM_MYRR,Myrr,Myrr
+NEXUS_SYM_MYRR_LORE,Criatura que canta em frequências que só o NEXUS escuta.,A creature that sings on frequencies only the NEXUS can hear.
+NEXUS_SYM_LANCE,Lança Solar,Sun Lance
+NEXUS_SYM_LANCE_LORE,Forjada com luz presa em metal.,Forged from light trapped in metal.
+NEXUS_SYM_BLADE,Lâmina Prismática,Prism Blade
+NEXUS_SYM_BLADE_LORE,Corta em cores que o olho humano não conhece.,It cuts in colors the human eye has never seen.
+NEXUS_SYM_COMPASS,Bússola Ancestral,Ancestral Compass
+NEXUS_SYM_COMPASS_LORE,Não aponta para o norte. Aponta para o próximo portal.,It does not point north. It points to the next gate.
+NEXUS_SYM_MASK,Máscara dos Primeiros,Mask of the First
+NEXUS_SYM_MASK_LORE,O rosto de quem construiu a rede — ou de quem tentou destruí-la.,The face of those who built the network — or of those who tried to destroy it.
+NEXUS_SYM_SHARD,Fragmento Violeta,Violet Shard
+NEXUS_SYM_SHARD_LORE,Pedaço de cristal que ainda vibra com energia antiga.,A crystal fragment still humming with ancient energy.
+NEXUS_SYM_CORE,Núcleo Cristalino,Crystal Core
+NEXUS_SYM_CORE_LORE,O coração de uma estrela que aprendeu a pensar.,The heart of a star that learned to think.
+NEXUS_SYM_SPARK,Centelha,Spark
+NEXUS_SYM_SPARK_LORE,Toda viagem entre mundos começa com uma faísca.,Every journey between worlds begins with a spark.
+NEXUS_SYM_FLUX,Fluxo,Flux
+NEXUS_SYM_FLUX_LORE,Energia que corre entre os portais como um rio invisível.,Energy flowing between the gates like an invisible river.
+NEXUS_SYM_GATE,Limiar,Threshold
+NEXUS_SYM_GATE_LORE,Uma porta não é um lugar. É uma promessa.,A gate is not a place. It is a promise.
+NEXUS_SYM_RIFT,Fenda,Rift
+NEXUS_SYM_RIFT_LORE,"Onde a rede se rompeu, algo tenta entrar.","Where the network broke, something is trying to get in."
+NEXUS_SYM_EYE,Olho do NEXUS,Eye of the NEXUS
+NEXUS_SYM_EYE_LORE,A máquina também observa quem a observa.,The machine also watches those who watch it.
+NEXUS_SYM_CROWN,Coroa Estelar,Stellar Crown
+NEXUS_SYM_CROWN_LORE,Dizem que pertenceu a quem acendeu a primeira estrela da rede.,They say it belonged to the one who lit the network's first star.
+NEXUS_COMBO_AWAKENING,Despertar do NEXUS,Awakening of the NEXUS
+NEXUS_COMBO_AWAKENING_LORE,"Os dois olhos se abrem. Por um instante, a rede inteira se lembra de você.","Both eyes open. For a moment, the entire network remembers you."
+NEXUS_COMBO_AWAKENING_HINT,Dizem que a máquina só desperta quando se vê de ambos os lados.,They say the machine only wakes when it sees itself from both sides.
+NEXUS_COMBO_OPEN_GATE,Portal Aberto,Open Gate
+NEXUS_COMBO_OPEN_GATE_LORE,Duas portas em sintonia revelam coordenadas esquecidas.,Two gates in tune reveal forgotten coordinates.
+NEXUS_COMBO_CRYSTAL_HEART,Coração de Cristal,Crystal Heart
+NEXUS_COMBO_CRYSTAL_HEART_LORE,Dois núcleos pulsam juntos e o cristal se multiplica.,Two cores pulse together and the crystal multiplies.
+NEXUS_COMBO_WAR_COUNCIL,Conselho de Guerra,War Council
+NEXUS_COMBO_WAR_COUNCIL_LORE,"Guerreiro, arma e poder: a equipe aprende a agir como uma só.","Warrior, weapon and power: the crew learns to act as one."
+NEXUS_COMBO_ARMED_VANGUARD,Vanguarda Armada,Armed Vanguard
+NEXUS_COMBO_ARMED_VANGUARD_LORE,Quem vai à frente precisa estar preparado.,Those who lead must come prepared.
+NEXUS_COMBO_WILD_BOND,Laço Selvagem,Wild Bond
+NEXUS_COMBO_WILD_BOND_LORE,As criaturas reconhecem quem viaja com o NEXUS.,The creatures recognize those who travel with the NEXUS.
+NEXUS_COMBO_ENERGY_SURGE,Surto de Energia,Energy Surge
+NEXUS_COMBO_ENERGY_SURGE_LORE,Três correntes se encontram e a energia vira cristal.,Three currents meet and the energy becomes crystal.
+NEXUS_COMBO_RELIC_TRACE,Rastro de Relíquia,Relic Trace
+NEXUS_COMBO_RELIC_TRACE_LORE,Dois artefatos se reconhecem e apontam um terceiro.,Two artifacts recognize each other and point to a third.
+NEXUS_COMBO_TRIAD,Tríade,Triad
+NEXUS_COMBO_TRIAD_LORE,Três símbolos da mesma natureza em perfeita harmonia.,Three symbols of the same nature in perfect harmony.
+NEXUS_COMBO_ECHO_LEFT,Eco Nascente,Rising Echo
+NEXUS_COMBO_ECHO_LEFT_LORE,Dois símbolos irmãos ressoam na abertura do giro.,Two kindred symbols resonate as the spin begins.
+NEXUS_COMBO_ECHO_RIGHT,Eco Poente,Setting Echo
+NEXUS_COMBO_ECHO_RIGHT_LORE,Dois símbolos irmãos ressoam no fim do giro.,Two kindred symbols resonate as the spin ends.
+NEXUS_COMBO_MIRROR,Espelho,Mirror
+NEXUS_COMBO_MIRROR_LORE,"As pontas se refletem, com algo diferente entre elas.","The edges reflect each other, with something different in between."
+NEXUS_FREQ_PRIMORDIAL,Frequência Primordial,Primordial Frequency
+NEXUS_FREQ_PRIMORDIAL_LORE,A primeira frequência que a expedição conseguiu sintonizar.,The first frequency the expedition managed to tune in.
+NEXUS_TITLE,NEXUS,NEXUS
+NEXUS_SPIN,Sintonizar,Tune
+NEXUS_ENERGY,Energia,Energy
+NEXUS_CRYSTALS,Cristais,Crystals
+NEXUS_RESONANCE,Ressonância,Resonance
+NEXUS_LOCK,Travar,Lock
+NEXUS_LOCKED,Travado,Locked
+NEXUS_FREQUENCY,Frequência,Frequency
+NEXUS_CODEX,Códice,Codex
+NEXUS_ODDS,Leituras do NEXUS,NEXUS Readings
+NEXUS_ODDS_EXPLAIN,Chances exatas de cada combinação num giro comum. A ressonância garante um resultado Raro ou melhor quando o medidor enche.,Exact chances of each combination on a regular spin. Resonance guarantees a Rare or better result when the meter fills.
+NEXUS_NOTHING,Nenhuma combinação,No combination
+NEXUS_NOTHING_LORE,Os símbolos não se reconheceram. A ressonância cresce.,The symbols did not recognize each other. Resonance grows.
+NEXUS_UNKNOWN,???,???
+NEXUS_NOT_DISCOVERED,Ainda não descoberta,Not yet discovered
+NEXUS_GUARANTEED,Ressonância máxima: resultado garantido!,Maximum resonance: guaranteed result!
+NEXUS_LEGENDARY_CHARGE,Carga lendária: o próximo giro é lendário!,Legendary charge: the next spin is legendary!
+NEXUS_NEW_DISCOVERY,Nova descoberta no Códice!,New Codex discovery!
+NEXUS_MILESTONE,Marco do Códice alcançado!,Codex milestone reached!
+NEXUS_LOCK_REFUNDED,A trava foi devolvida para garantir o resultado.,The lock was refunded to guarantee the result.
+NEXUS_NO_ENERGY,Sem energia. Explore e complete missões para recarregar.,Out of energy. Explore and complete missions to recharge.
+NEXUS_CANNOT_LOCK,Não é possível travar agora.,Cannot lock right now.
+NEXUS_DEV_ENERGY,+10 energia (teste),+10 energy (test)
+NEXUS_TIER_COMMON,Comum,Common
+NEXUS_TIER_UNCOMMON,Incomum,Uncommon
+NEXUS_TIER_RARE,Rara,Rare
+NEXUS_TIER_LEGENDARY,Lendária,Legendary
+NEXUS_REWARDS,Recompensas,Rewards
+NEXUS_DISCOVERED_COUNT,Descobertas: %d / %d,Discovered: %d / %d
+MENU_NEXUS,NEXUS,NEXUS
+REWARD_RESOURCE,%s ×%d,%s ×%d
+REWARD_CRYSTAL,Cristais ×%d,Crystals ×%d
+REWARD_COORDINATES,Coordenadas de um novo mundo,Coordinates to a new world
+REWARD_EVENT,Evento da história desbloqueado,Story event unlocked
+REWARD_BOND,Vínculo da equipe fortalecido,Crew bond strengthened
+REWARD_TACTICAL,Ressonância tática para o combate,Tactical resonance for combat
+REWARD_DECIPHER,Glifo decifrado: %s,Glyph deciphered: %s
+REWARD_LEGENDARY_CHARGE,Carga lendária,Legendary charge
+RES_SCRAP,Sucata,Scrap
+RES_ALLOY,Liga Estelar,Star Alloy
+RES_BIOSAMPLE,Amostra Biológica,Biosample
+RES_RELIC_FRAGMENT,Fragmento de Relíquia,Relic Fragment

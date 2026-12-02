@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="NexusRules" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_rules.gd" id="1_eb7me"]
+
+[resource]
+script = ExtResource("1_eb7me")

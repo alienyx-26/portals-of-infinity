@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NexusSymbolDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_symbol_def.gd" id="1_gvjw7"]
+
+[resource]
+script = ExtResource("1_gvjw7")
+glyph = "chevron"
+name_key = "NEXUS_SYM_VANGUARD"
+lore_key = "NEXUS_SYM_VANGUARD_LORE"
+id = "nexus.sym.vanguard"

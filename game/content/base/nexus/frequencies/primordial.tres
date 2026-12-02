@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="NexusFrequencyDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_frequency_def.gd" id="1_wpul3"]
+
+[resource]
+script = ExtResource("1_wpul3")
+reels = Array[Dictionary]([{
+"base:nexus.sym.blade": 7,
+"base:nexus.sym.compass": 6,
+"base:nexus.sym.core": 8,
+"base:nexus.sym.crown": 3,
+"base:nexus.sym.drakel": 11,
+"base:nexus.sym.eye": 5,
+"base:nexus.sym.flux": 8,
+"base:nexus.sym.gate": 8,
+"base:nexus.sym.lance": 11,
+"base:nexus.sym.mask": 5,
+"base:nexus.sym.myrr": 7,
+"base:nexus.sym.rift": 8,
+"base:nexus.sym.sentinel": 7,
+"base:nexus.sym.shard": 11,
+"base:nexus.sym.spark": 11,
+"base:nexus.sym.vanguard": 12
+}, {
+"base:nexus.sym.blade": 7,
+"base:nexus.sym.compass": 6,
+"base:nexus.sym.core": 8,
+"base:nexus.sym.crown": 3,
+"base:nexus.sym.drakel": 11,
+"base:nexus.sym.eye": 5,
+"base:nexus.sym.flux": 8,
+"base:nexus.sym.gate": 8,
+"base:nexus.sym.lance": 11,
+"base:nexus.sym.mask": 5,
+"base:nexus.sym.myrr": 7,
+"base:nexus.sym.rift": 8,
+"base:nexus.sym.sentinel": 7,
+"base:nexus.sym.shard": 11,
+"base:nexus.sym.spark": 11,
+"base:nexus.sym.vanguard": 12
+}, {
+"base:nexus.sym.blade": 7,
+"base:nexus.sym.compass": 6,
+"base:nexus.sym.core": 8,
+"base:nexus.sym.crown": 3,
+"base:nexus.sym.drakel": 11,
+"base:nexus.sym.eye": 5,
+"base:nexus.sym.flux": 8,
+"base:nexus.sym.gate": 8,
+"base:nexus.sym.lance": 11,
+"base:nexus.sym.mask": 5,
+"base:nexus.sym.myrr": 7,
+"base:nexus.sym.rift": 8,
+"base:nexus.sym.sentinel": 7,
+"base:nexus.sym.shard": 11,
+"base:nexus.sym.spark": 11,
+"base:nexus.sym.vanguard": 12
+}])
+combos = PackedStringArray("base:nexus.combo.awakening", "base:nexus.combo.open_gate", "base:nexus.combo.crystal_heart", "base:nexus.combo.war_council", "base:nexus.combo.armed_vanguard", "base:nexus.combo.wild_bond", "base:nexus.combo.energy_surge", "base:nexus.combo.relic_trace", "base:nexus.combo.triad", "base:nexus.combo.echo_left", "base:nexus.combo.echo_right", "base:nexus.combo.mirror")
+name_key = "NEXUS_FREQ_PRIMORDIAL"
+lore_key = "NEXUS_FREQ_PRIMORDIAL_LORE"
+codex_milestones = Array[Dictionary]([{
+"required": 6,
+"rewards": [{
+"amount": 1,
+"target": "base:nexus.sym.eye",
+"type": "decipher"
+}]
+}, {
+"required": 8,
+"rewards": [{
+"amount": 1,
+"target": "",
+"type": "legendary_charge"
+}]
+}, {
+"required": 11,
+"rewards": [{
+"amount": 1,
+"target": "",
+"type": "legendary_charge"
+}, {
+"amount": 5,
+"target": "",
+"type": "crystal"
+}]
+}])
+id = "nexus.freq.primordial"

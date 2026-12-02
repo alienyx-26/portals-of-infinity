@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NexusSymbolDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_symbol_def.gd" id="1_mv2dq"]
+
+[resource]
+script = ExtResource("1_mv2dq")
+category = 4
+tier = 2
+glyph = "ring"
+name_key = "NEXUS_SYM_CORE"
+lore_key = "NEXUS_SYM_CORE_LORE"
+deciphered_by_default = false
+id = "nexus.sym.core"

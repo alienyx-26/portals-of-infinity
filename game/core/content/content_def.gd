@@ -23,3 +23,8 @@ func kind() -> String:
 ## IDs completos de outras definições que esta referencia (para validação).
 func get_references() -> PackedStringArray:
 	return PackedStringArray()
+
+
+## Validações próprias do tipo (chamadas pelo ContentCatalog.validate()).
+func validate(_catalog: ContentCatalog) -> PackedStringArray:
+	return PackedStringArray()

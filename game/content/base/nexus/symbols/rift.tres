@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NexusSymbolDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_symbol_def.gd" id="1_m4sk4"]
+
+[resource]
+script = ExtResource("1_m4sk4")
+category = 6
+tier = 2
+glyph = "cross"
+name_key = "NEXUS_SYM_RIFT"
+lore_key = "NEXUS_SYM_RIFT_LORE"
+deciphered_by_default = false
+id = "nexus.sym.rift"

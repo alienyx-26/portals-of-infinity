@@ -6,6 +6,7 @@ extends Node
 const SMOKE_SLOT: int = 99
 const PORTAL_SCENE: String = "res://game/scenes/dev/portal_test.tscn"
 const BOOT_SCENE: String = "res://game/scenes/boot/boot.tscn"
+const NEXUS_SCENE: String = "res://game/scenes/nexus/nexus_screen.tscn"
 
 var _failures: PackedStringArray = PackedStringArray()
 
@@ -61,6 +62,23 @@ func _run() -> void:
 	_check(not SaveService.read_summary(SMOKE_SLOT).is_empty(), "resumo do save legível")
 	GameState.profile.unlock_achievement("smoke_test")
 	_check(SaveService.save_profile() == OK, "salvar perfil")
+
+	# NEXUS: girar pelo jogo de verdade, salvar e carregar
+	GameState.new_campaign(31337)
+	_check(GameState.nexus.unlocked_frequencies.has(GameState.FIRST_FREQUENCY), "NEXUS: frequência inicial liberada")
+	var nm: NexusMachine = GameState.nexus_machine()
+	var energy_before: int = GameState.wallet.energy
+	var spin: NexusSpinResult = nm.spin(GameState.FIRST_FREQUENCY)
+	_check(spin.ok and GameState.wallet.energy == energy_before - 1, "NEXUS: giro consome 1 energia")
+	for i: int in 8:
+		nm.spin(GameState.FIRST_FREQUENCY)
+	var reels_before: PackedStringArray = GameState.nexus.last_reels[GameState.FIRST_FREQUENCY]
+	_check(SaveService.save_campaign(SMOKE_SLOT) == OK, "NEXUS: salvar campanha")
+	GameState.new_campaign()
+	_check(SaveService.load_campaign(SMOKE_SLOT), "NEXUS: carregar campanha")
+	_check(GameState.nexus.spins == 9 and GameState.nexus.last_reels[GameState.FIRST_FREQUENCY] == reels_before, "NEXUS: estado restaurado")
+	var err0: Error = await SceneRouter.change_to(NEXUS_SCENE)
+	_check(err0 == OK and get_tree().current_scene.name == "NexusScreen", "NEXUS: tela abre")
 
 	# Troca de cenas com transição de portal
 	var err: Error = await SceneRouter.change_to(PORTAL_SCENE)

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NexusSymbolDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_symbol_def.gd" id="1_vrq3b"]
+
+[resource]
+script = ExtResource("1_vrq3b")
+category = 2
+glyph = "triangle"
+name_key = "NEXUS_SYM_LANCE"
+lore_key = "NEXUS_SYM_LANCE_LORE"
+id = "nexus.sym.lance"

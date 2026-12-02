@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NexusComboDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_combo_def.gd" id="1_68138"]
+
+[resource]
+script = ExtResource("1_68138")
+pattern = PackedStringArray("cat:creature", "cat:creature", "any")
+priority = 45
+tier = 1
+rewards = Array[Dictionary]([{
+"amount": 1,
+"target": "beast_affinity",
+"type": "bond"
+}])
+name_key = "NEXUS_COMBO_WILD_BOND"
+lore_key = "NEXUS_COMBO_WILD_BOND_LORE"
+id = "nexus.combo.wild_bond"

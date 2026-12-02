@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NexusSymbolDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_symbol_def.gd" id="1_lqv1f"]
+
+[resource]
+script = ExtResource("1_lqv1f")
+category = 3
+tier = 2
+glyph = "hexagon"
+name_key = "NEXUS_SYM_MASK"
+lore_key = "NEXUS_SYM_MASK_LORE"
+deciphered_by_default = false
+id = "nexus.sym.mask"

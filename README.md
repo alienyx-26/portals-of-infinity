@@ -24,6 +24,8 @@ Repositório: `github.com/alienyx-26/portals-of-infinity` (privado)
 | [docs/09-backup-e-protecao.md](docs/09-backup-e-protecao.md) | Backup e proteção do projeto |
 | [docs/10-renderizacao-e-qualidade.md](docs/10-renderizacao-e-qualidade.md) | Versão do Godot, renderer e perfis de qualidade |
 | [docs/11-proposta-de-combate.md](docs/11-proposta-de-combate.md) | Proposta de combate tático (em avaliação) |
+| [docs/12-nexus-arquitetura.md](docs/12-nexus-arquitetura.md) | NEXUS: arquitetura da Fase 2 (implementada) |
+| [docs/13-identidade-visual.md](docs/13-identidade-visual.md) | Guia de identidade visual v1.0 + notas técnicas de adoção |
 | [docs/STATUS.md](docs/STATUS.md) | O que está implementado, testado e pendente |
 | [docs/decisions/](docs/decisions/) | Registros de decisão (ADR), incluindo o nome do jogo (ADR-006) |
 
@@ -48,6 +50,8 @@ portals-of-infinity/
 │   ├── core/                       # DOMÍNIO puro e testável
 │   │   ├── save/                   # SaveSection, SaveStore, SaveCodec, SaveMigrator, Quarantine, ProfileData
 │   │   ├── campaign/               # CampaignState
+│   │   ├── economy/                # Wallet (energia, cristais, recursos)
+│   │   ├── nexus/                  # NexusMachine, NexusOdds, NexusState, defs
 │   │   ├── util/                   # Semver
 │   │   ├── content/                # ContentRegistry, PackManifest
 │   │   ├── quality/                # QualityProfile
@@ -76,6 +80,7 @@ portals-of-infinity/
 │   │   ├── combat/
 │   │   └── cinematics/
 │   ├── config/quality/             # perfis de qualidade low/medium/high/ultra (.tres)
+│   ├── config/nexus_rules.tres     # números do NEXUS (ressonância, trava, bônus)
 │   ├── ui/{components,screens,theme}/
 │   ├── shaders/                    # ex.: portal_transition.gdshader
 │   └── localization/               # pt_BR, en
@@ -85,7 +90,7 @@ portals-of-infinity/
 │   ├── smoke/                      # teste de fumaça: liga o jogo e percorre o fluxo
 │   ├── simulation/                 # ex.: 100 mil giros do NEXUS
 │   └── benchmark/                  # cenas de medição de desempenho
-├── tools/                          # run_tests.sh, run_renderer_probe.sh, validate_content.gd
+├── tools/                          # run_tests.sh, simulate_nexus.gd, validate_content.gd, backup…
 └── docs/
     ├── decisions/                  # ADR-001, ADR-002…
     ├── narrativa/                  # lore, personagens, capítulos (em construção)

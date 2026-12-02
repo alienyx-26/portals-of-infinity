@@ -4,7 +4,7 @@ Jogo: **ALIENYX: BEYOND THE GATE** (antes: PORTAIS DO INFINITO — renomeado em 
 
 Legenda: ✅ testado · 🟡 implementado (não testado) · 📄 documentado · ⏳ pendente
 
-Atualizado em: 02/12/2026 — **Fase 0 aprovada**; **Fase 1 concluída** (etapas 1.1 a 1.7). Próxima: Fase 2 — protótipo do NEXUS (arquitetura a aprovar)
+Atualizado em: 02/12/2026 — **Fase 0 aprovada**; **Fase 1 concluída**; **Fase 2 (NEXUS) implementada e testada fora do iMac** — falta teste no iMac e o Franco jogar
 
 ## Fase 0 — Fundação
 | Item | Estado |
@@ -31,6 +31,18 @@ Atualizado em: 02/12/2026 — **Fase 0 aprovada**; **Fase 1 concluída** (etapas
 | 1.6 SceneRouter + perfis + localização | ✅ testado no iMac: transição de portal, 4 perfis (ADR-004), pt-BR/en, menu provisório; fumaça 22/22. Troca automática de renderer fica para a Fase 8 |
 | 1.7 Backup ativo (GitHub + Google Drive) | ✅ concluído em 02/12/2026: scripts no commit `01372af`; primeiro backup, teste de restauração e envio ao Google Drive (`PortaisDoInfinito/backups/2026-12-02`) feitos pelo Franco |
 
+## Fase 2 — Protótipo do NEXUS
+| Etapa | Estado |
+|---|---|
+| 2.1 Dados + conteúdo (16 símbolos, 12 combinações, 1 frequência, textos pt-BR/en) | 🟡 implementado e testado fora do iMac |
+| 2.2 NexusMachine (giro, trava, ressonância, carga lendária, bônus com teto) | 🟡 implementado e testado fora do iMac |
+| 2.3 NexusOdds + simulação de 100 mil giros | 🟡 todas as garantias cumpridas (`docs/perf/nexus-sim-primordial.md`) |
+| 2.4 NexusState + Wallet no save + Códice no perfil + marcos | 🟡 implementado e testado fora do iMac |
+| 2.5 Tela do NEXUS (rolos animados, trava, anel de ressonância, Códice, Leituras) | 🟡 implementado; conferido por capturas de tela |
+| 2.6 Integração no menu + fumaça | 🟡 fumaça 28/28 fora do iMac; **falta: rodar no iMac, medir FPS e o Franco jogar** |
+
+Testes: 51 unitários (17 do NEXUS) + 28 verificações de fumaça + validação de 29 itens de conteúdo — todos passando no Godot 4.7.2 (Linux).
+
 ## Código
 Fundação técnica da Fase 1 escrita (sem nenhuma mecânica de jogo ainda):
 - `game/autoload/`: EventBus, Settings, ContentRegistry, SaveService, GameState, SceneRouter
@@ -41,11 +53,12 @@ Fundação técnica da Fase 1 escrita (sem nenhuma mecânica de jogo ainda):
 Ferramentas instaladas no iMac: Godot 4.7.2, Git LFS 3.8.1. Incluído no projeto: GUT 9.7.1 (MIT) em `addons/gut`.
 
 ## Tarefas anotadas para fases futuras
-- Arte-chave/logotipo ALIENYX (`assets/ui/key_art/alienyx_key_art_v1.jpg`) está no menu como **placeholder**: falta ferramenta/plano/licença em `assets/PROVENANCE.md` e checagem de originalidade do anel (doc 08)
+- Arte-chave/logotipo ALIENYX (`assets/ui/key_art/alienyx_key_art_v1.jpg`, feita no ChatGPT): licença OK pelos termos da OpenAI; continua **placeholder** até redesenhar o anel do portal (semelhança com franquia conhecida) e decidir sobre refinamento por designer. Declarar conteúdo gerado por IA na Steam
 - Texto nítido em tela Retina: hoje `allow_hidpi=false` (texto levemente desfocado no iMac 4K). Na fase de interface: HiDPI ligado + 3D renderizado em escala menor (Fase 6/8)
 - Troca automática de renderer ao mudar o perfil de qualidade (Fase 8)
 - Pré-compilação de shaders na primeira abertura (Fase 8)
 - Formato de combate: protótipo antes da Fase 5 (doc 11)
+- NEXUS: arte final dos glifos e máquina 3D (Fase 6); revisão dos nomes/lore provisórios com o Franco; mais frequências encontradas nos planetas (Fase 4+)
 
 ## Pendências de configuração
 - Definir orçamento de Git LFS em US$ 0 no GitHub (Settings → Billing → Budgets)

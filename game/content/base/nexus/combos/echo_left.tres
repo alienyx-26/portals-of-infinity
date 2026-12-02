@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NexusComboDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_combo_def.gd" id="1_avwe0"]
+
+[resource]
+script = ExtResource("1_avwe0")
+pattern = PackedStringArray("$a", "$a", "any")
+priority = 20
+rewards = Array[Dictionary]([{
+"amount": 2,
+"target": "scrap",
+"type": "resource"
+}])
+name_key = "NEXUS_COMBO_ECHO_LEFT"
+lore_key = "NEXUS_COMBO_ECHO_LEFT_LORE"
+id = "nexus.combo.echo_left"

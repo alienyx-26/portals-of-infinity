@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="NexusSymbolDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_symbol_def.gd" id="1_mi66i"]
+
+[resource]
+script = ExtResource("1_mi66i")
+category = 3
+tier = 1
+glyph = "star"
+name_key = "NEXUS_SYM_COMPASS"
+lore_key = "NEXUS_SYM_COMPASS_LORE"
+id = "nexus.sym.compass"

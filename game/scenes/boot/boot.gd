@@ -3,6 +3,7 @@
 extends Control
 
 const PORTAL_TEST_SCENE: String = "res://game/scenes/dev/portal_test.tscn"
+const NEXUS_SCENE: String = "res://game/scenes/nexus/nexus_screen.tscn"
 ## Arte-chave com o logotipo. PLACEHOLDER até a licença ser confirmada (assets/PROVENANCE.md).
 const KEY_ART: String = "res://assets/ui/key_art/alienyx_key_art_v1.jpg"
 
@@ -11,6 +12,7 @@ var _title_tagline: Label
 var _subtitle: Label
 var _status: Label
 var _info: Label
+var _btn_nexus: Button
 var _btn_portal: Button
 var _btn_save: Button
 var _btn_quit: Button
@@ -99,6 +101,7 @@ func _build() -> void:
 		Settings.apply_quality(str(_quality_option.get_item_metadata(i))))
 	q_row.add_child(_quality_option)
 
+	_btn_nexus = _button(box, func() -> void: SceneRouter.change_to(NEXUS_SCENE))
 	_btn_portal = _button(box, func() -> void: SceneRouter.change_to(PORTAL_TEST_SCENE))
 	_btn_save = _button(box, _on_test_save)
 	_btn_quit = _button(box, func() -> void: get_tree().quit())
@@ -118,6 +121,7 @@ func _refresh_texts() -> void:
 	_subtitle.text = tr("GAME_SUBTITLE")
 	_lang_label.text = tr("MENU_LANGUAGE")
 	_quality_label.text = tr("MENU_QUALITY")
+	_btn_nexus.text = tr("MENU_NEXUS")
 	_btn_portal.text = tr("MENU_TEST_PORTAL")
 	_btn_save.text = tr("MENU_TEST_SAVE")
 	_btn_quit.text = tr("MENU_QUIT")

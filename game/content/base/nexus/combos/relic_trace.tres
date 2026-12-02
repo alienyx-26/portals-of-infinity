@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NexusComboDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_combo_def.gd" id="1_r7svn"]
+
+[resource]
+script = ExtResource("1_r7svn")
+pattern = PackedStringArray("cat:artifact", "any", "cat:artifact")
+priority = 40
+tier = 1
+rewards = Array[Dictionary]([{
+"amount": 1,
+"target": "relic_fragment",
+"type": "item"
+}, {
+"amount": 1,
+"target": "base:nexus.sym.mask",
+"type": "decipher"
+}])
+name_key = "NEXUS_COMBO_RELIC_TRACE"
+lore_key = "NEXUS_COMBO_RELIC_TRACE_LORE"
+id = "nexus.combo.relic_trace"

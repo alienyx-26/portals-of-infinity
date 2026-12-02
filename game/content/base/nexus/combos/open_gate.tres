@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NexusComboDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_combo_def.gd" id="1_gr4jn"]
+
+[resource]
+script = ExtResource("1_gr4jn")
+pattern = PackedStringArray("cat:portal", "cat:portal", "any")
+priority = 80
+tier = 2
+rewards = Array[Dictionary]([{
+"amount": 1,
+"target": "base:planet.velarion",
+"type": "coordinates"
+}, {
+"amount": 1,
+"target": "base:nexus.sym.gate",
+"type": "decipher"
+}, {
+"amount": 1,
+"target": "base:nexus.sym.rift",
+"type": "decipher"
+}])
+name_key = "NEXUS_COMBO_OPEN_GATE"
+lore_key = "NEXUS_COMBO_OPEN_GATE_LORE"
+id = "nexus.combo.open_gate"

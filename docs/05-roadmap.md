@@ -14,7 +14,7 @@ Toda fase entrega: objetivo, arquitetura, tarefas, implementação, testes, medi
 |---|---|---|---|
 | **0** | Fundação | Decisões técnicas e documentação | Pacote de documentos aprovado ✔ em revisão |
 | **1** | Esqueleto técnico | Base sólida para todo o resto (detalhe abaixo) | Projeto abre, troca de cena, salva/carrega com segurança, registra conteúdo, testes passam, renderer do iMac definido por medição |
-| **2** | Protótipo do NEXUS | Regras puras + interface de rolos com efeitos | NEXUS jogável: frequências, travas, ressonância, Códice; simulação de 100 mil giros |
+| **2** | Protótipo do NEXUS | Regras puras + interface de rolos com efeitos | NEXUS jogável: frequências, travas, ressonância, Códice; simulação de 100 mil giros — **implementado (doc 12, ADR-007)** |
 | **3** | Equipe e personagens | Atributos, personalidade, vínculos, inventário, equipamentos | Recrutar, equipar e evoluir 4 personagens; **1 personagem 3D pelo pipeline completo** com validação técnica e de licença |
 | **4** | Exploração | Terceira pessoa, câmera, 1 planeta em greybox | Andar pelo planeta, descobrir artefatos e frequências do NEXUS, encontrar criatura |
 | **4.5** | Protótipo de combate | 1 semana, cinza, decidir formato | Franco joga e aprova o formato (`11-proposta-de-combate.md`) |

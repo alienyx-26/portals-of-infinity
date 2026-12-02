@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="NexusSymbolDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_symbol_def.gd" id="1_kfol2"]
+
+[resource]
+script = ExtResource("1_kfol2")
+category = 6
+tier = 2
+name_key = "NEXUS_SYM_GATE"
+lore_key = "NEXUS_SYM_GATE_LORE"
+deciphered_by_default = false
+id = "nexus.sym.gate"

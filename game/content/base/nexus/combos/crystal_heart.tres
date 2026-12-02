@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NexusComboDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_combo_def.gd" id="1_e3tjf"]
+
+[resource]
+script = ExtResource("1_e3tjf")
+pattern = PackedStringArray("sym:base:nexus.sym.core", "sym:base:nexus.sym.core", "any")
+priority = 75
+tier = 2
+rewards = Array[Dictionary]([{
+"amount": 3,
+"target": "",
+"type": "crystal"
+}, {
+"amount": 1,
+"target": "base:nexus.sym.core",
+"type": "decipher"
+}])
+name_key = "NEXUS_COMBO_CRYSTAL_HEART"
+lore_key = "NEXUS_COMBO_CRYSTAL_HEART_LORE"
+id = "nexus.combo.crystal_heart"

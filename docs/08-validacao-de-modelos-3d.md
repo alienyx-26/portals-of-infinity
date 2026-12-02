@@ -71,3 +71,6 @@ Gerado → [licença ok?] → Limpo no Blender → [técnico ok?] → validate_m
              ↓ não                               ↓ não                ↓ falha            ↓ falha
         placeholder                        volta ao Blender      volta ao Blender   reduzir orçamento
 ```
+
+## 6. Declaração de IA na Steam
+Assets gerados por IA (imagens, modelos, texturas) precisam ser declarados no formulário de conteúdo da Steam e aparecem na página do jogo como "AI Generated Content Disclosure". Manter `assets/PROVENANCE.md` completo facilita esse formulário. Os Termos da OpenAI também proíbem apresentar Output de IA como feito por humanos.

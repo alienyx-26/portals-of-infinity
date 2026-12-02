@@ -29,3 +29,23 @@ func test_translations_are_loaded() -> void:
 	assert_eq(TranslationServer.translate("MENU_BACK"), "Voltar")
 	TranslationServer.set_locale("en")
 	assert_eq(TranslationServer.translate("MENU_BACK"), "Back")
+
+
+func test_all_content_text_keys_exist() -> void:
+	var keys: Dictionary = {}
+	var f := FileAccess.open(CSV_PATH, FileAccess.READ)
+	f.get_csv_line()
+	while not f.eof_reached():
+		var row: PackedStringArray = f.get_csv_line()
+		if row.size() > 0 and row[0] != "":
+			keys[row[0]] = true
+	var catalog := ContentCatalog.new()
+	ContentLoader.load_into(catalog, "res://game/content")
+	var missing: PackedStringArray = PackedStringArray()
+	for d: ContentDef in catalog.list():
+		for prop: String in ["name_key", "lore_key", "hint_key"]:
+			if prop in d:
+				var k: String = str(d.get(prop))
+				if k != "" and not keys.has(k):
+					missing.append("%s.%s=%s" % [d.full_id(), prop, k])
+	assert_eq(missing, PackedStringArray(), "chaves de tradução faltando")

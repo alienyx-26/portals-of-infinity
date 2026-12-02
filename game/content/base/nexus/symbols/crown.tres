@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NexusSymbolDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_symbol_def.gd" id="1_ky2vf"]
+
+[resource]
+script = ExtResource("1_ky2vf")
+category = 7
+tier = 3
+glyph = "crown"
+name_key = "NEXUS_SYM_CROWN"
+lore_key = "NEXUS_SYM_CROWN_LORE"
+deciphered_by_default = false
+id = "nexus.sym.crown"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NexusSymbolDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_symbol_def.gd" id="1_j6ukh"]
+
+[resource]
+script = ExtResource("1_j6ukh")
+category = 5
+glyph = "bolt"
+name_key = "NEXUS_SYM_SPARK"
+lore_key = "NEXUS_SYM_SPARK_LORE"
+id = "nexus.sym.spark"

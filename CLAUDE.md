@@ -23,7 +23,7 @@ Jogo independente de aventura cinematográfica (ficção científica + fantasia)
 
 ## Regras inegociáveis
 1. **Trabalhe por etapas.** Uma etapa de cada vez, conforme `docs/05-roadmap.md`. Nunca tente construir o jogo inteiro.
-2. **Arquitetura antes de código grande.** Funcionalidade com mais de ~1 dia de trabalho exige proposta curta (objetivo, arquitetura, tarefas, riscos) e aprovação do Franco.
+2. **Autonomia com registro.** Desde 02/12/2026 o Franco deu autonomia completa para decisões técnicas e de design. Toda decisão relevante vira ADR em `docs/decisions/` e entra no STATUS. **Continuam exigindo o Franco:** gastos (assinaturas, ferramentas pagas, Steam), questões legais/marca/licenças, publicação pública, e a avaliação final de diversão nos protótipos.
 3. **Honestidade de status.** Nunca declare algo pronto sem ter rodado. Use: `documentado`, `implementado`, `testado`, `pendente`. Atualize `docs/STATUS.md` ao final de cada tarefa.
 4. **Nada pago sem alternativa gratuita.** Antes de propor ferramenta, plugin ou serviço pago, apresente a opção gratuita e a diferença real.
 5. **Propriedade intelectual 100% original.** Nada que lembre obras existentes. Todo asset passa pelo procedimento de `docs/08-validacao-de-modelos-3d.md` e é registrado em `assets/PROVENANCE.md`. Modelos do plano gratuito do Tripo são apenas `placeholder` e nunca vão para build pública.
@@ -53,6 +53,8 @@ Jogo independente de aventura cinematográfica (ficção científica + fantasia)
 - **Rodar tudo (conteúdo + testes + fumaça):** `bash tools/run_tests.sh` — deve terminar com `RESULTADO: TUDO OK`
 - Só os testes unitários: `godot --headless --path . -s res://addons/gut/gut_cmdln.gd -gconfig=res://.gutconfig.json`
 - Só validar conteúdo: `godot --headless --path . -s res://tools/validate_content.gd`
+- Simular o NEXUS (100 mil giros, relatório em docs/perf): `godot --headless --path . -s res://tools/simulate_nexus.gd -- --spins=100000 --campaigns=300 --out=docs/perf/nexus-sim-primordial.md`
+- Recriar o conteúdo inicial do NEXUS: `godot --headless --path . -s res://tools/dev/build_nexus_content.gd` (sobrescreve os .tres de `game/content/base/nexus`)
 - Importar assets sem abrir o editor: `godot --headless --import`
 - Testar um renderer: `godot --path . --rendering-method mobile` (ou `gl_compatibility`, `forward_plus`)
 
@@ -76,7 +78,8 @@ Jogo independente de aventura cinematográfica (ficção científica + fantasia)
 - Não adicionar plugins sem aprovação.
 - Não commitar `.godot/`, builds, `.blend` de trabalho ou segredos.
 - Não inventar lore final: a narrativa é construída em conjunto em `docs/narrativa/`.
-- Não implementar combate antes da aprovação do formato.
+- Não implementar combate antes do protótipo de combate (Fase 4.5) ser jogado pelo Franco.
+- Não alterar números do NEXUS sem rodar a simulação e atualizar o ADR-007.
 
 ## Mapa da documentação
-00 visão · 01 avaliação técnica · 02 arquitetura · 03 pipeline de assets · 04 NEXUS · 05 roadmap · 06 salvamento · 07 expansões · 08 validação de modelos · 09 backup · 10 renderização e qualidade · 11 proposta de combate · `decisions/` ADRs · `STATUS.md`
+00 visão · 01 avaliação técnica · 02 arquitetura · 03 pipeline de assets · 04 NEXUS (ética e pilares) · 05 roadmap · 06 salvamento · 07 expansões · 08 validação de modelos · 09 backup · 10 renderização e qualidade · 11 proposta de combate · 12 NEXUS (arquitetura) · 13 identidade visual (paleta, fontes, regras) · `decisions/` ADRs · `STATUS.md`

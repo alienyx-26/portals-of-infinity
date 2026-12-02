@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NexusSymbolDef" format=3]
+
+[ext_resource type="Script" path="res://game/core/nexus/nexus_symbol_def.gd" id="1_u2xwc"]
+
+[resource]
+script = ExtResource("1_u2xwc")
+tier = 1
+glyph = "square"
+name_key = "NEXUS_SYM_SENTINEL"
+lore_key = "NEXUS_SYM_SENTINEL_LORE"
+id = "nexus.sym.sentinel"
