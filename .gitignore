@@ -1,0 +1,35 @@
+# --- Godot ---
+# Cache de importação e dados do editor (recriados automaticamente)
+.godot/
+# Templates de exportação Android instalados no projeto
+/android/
+
+# --- Builds ---
+/builds/
+*.pck
+*.zip
+*.dmg
+*.exe
+
+# --- Arquivos brutos (ficam no Google Drive, não no repositório) ---
+*.blend
+*.blend1
+*.blend2
+/raw/
+
+# --- Segredos (nunca no repositório) ---
+.env
+*.env
+secrets/
+*.p12
+*.mobileprovision
+steam_appid.txt
+
+# --- Sistema e editores ---
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+.vscode/
+.idea/
+

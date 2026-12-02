@@ -1,0 +1,90 @@
+# PORTAIS DO INFINITO
+
+Jogo independente de aventura cinematográfica — ficção científica, fantasia e exploração através de uma rede ancestral de portais.
+
+Feelink Studio · Bilar Services LLC · Todos os direitos reservados.
+
+Repositório: `github.com/alienyx-26/portals-of-infinity` (privado)
+
+## Documentação
+| Documento | Conteúdo |
+|---|---|
+| [CLAUDE.md](CLAUDE.md) | Regras de trabalho para o Claude Code |
+| [docs/00-visao-geral.md](docs/00-visao-geral.md) | Visão do produto e pilares |
+| [docs/01-avaliacao-tecnica.md](docs/01-avaliacao-tecnica.md) | Máquina, Unreal Engine 5 × Godot |
+| [docs/02-arquitetura.md](docs/02-arquitetura.md) | Arquitetura técnica |
+| [docs/03-pipeline-de-assets.md](docs/03-pipeline-de-assets.md) | IA → Blender → Godot |
+| [docs/04-nexus-design.md](docs/04-nexus-design.md) | NEXUS e limites éticos/legais |
+| [docs/05-roadmap.md](docs/05-roadmap.md) | Fases de desenvolvimento |
+| [docs/06-salvamento.md](docs/06-salvamento.md) | Arquitetura de salvamento |
+| [docs/07-expansoes-e-conteudo.md](docs/07-expansoes-e-conteudo.md) | Pacotes de conteúdo e expansões |
+| [docs/08-validacao-de-modelos-3d.md](docs/08-validacao-de-modelos-3d.md) | Validação técnica e de licença de modelos |
+| [docs/09-backup-e-protecao.md](docs/09-backup-e-protecao.md) | Backup e proteção do projeto |
+| [docs/10-renderizacao-e-qualidade.md](docs/10-renderizacao-e-qualidade.md) | Versão do Godot, renderer e perfis de qualidade |
+| [docs/11-proposta-de-combate.md](docs/11-proposta-de-combate.md) | Proposta de combate tático (em avaliação) |
+| [docs/STATUS.md](docs/STATUS.md) | O que está implementado, testado e pendente |
+| [docs/decisions/](docs/decisions/) | Registros de decisão (ADR) |
+
+## Estrutura de pastas (proposta)
+```
+portais-do-infinito/
+├── CLAUDE.md
+├── README.md
+├── project.godot
+├── .gitignore / .gitattributes     # Git LFS para .glb, .png, .wav, .ogg
+├── addons/                         # plugins aprovados (ex.: gut)
+├── assets/                         # arte FINAL importada (Git LFS)
+│   ├── PROVENANCE.md               # origem e licença de cada asset
+│   ├── models/{characters,creatures,props,environments}/<id>/
+│   ├── textures/
+│   ├── audio/{music,sfx,voice}/
+│   ├── fonts/
+│   └── vfx/
+├── game/
+│   ├── autoload/                   # EventBus, GameState, SaveService, ContentRegistry, SceneRouter, Settings
+│   ├── core/                       # DOMÍNIO puro e testável
+│   │   ├── save/                   # SaveSection, migrations/
+│   │   ├── content/                # ContentRegistry, PackManifest
+│   │   ├── quality/                # QualityProfile
+│   │   ├── nexus/
+│   │   ├── crew/
+│   │   ├── inventory/
+│   │   ├── exploration/
+│   │   ├── combat/
+│   │   ├── campaign/
+│   │   └── economy/
+│   ├── content/                    # pacotes de conteúdo (.tres)
+│   │   └── base/                   # jogo principal; expansões: exp1/, exp2/…
+│   │       ├── pack.tres           # manifesto do pacote
+│   │       ├── characters/
+│   │       ├── creatures/
+│   │       ├── planets/
+│   │       ├── chapters/
+│   │       ├── items/
+│   │       ├── abilities/
+│   │       └── nexus/{symbols,combos,frequencies}/
+│   ├── scenes/                     # APRESENTAÇÃO
+│   │   ├── boot/
+│   │   ├── ship/                   # nave e gestão da equipe
+│   │   ├── nexus/
+│   │   ├── planets/<planet_id>/
+│   │   ├── combat/
+│   │   └── cinematics/
+│   ├── ui/{components,screens,theme}/
+│   ├── shaders/
+│   └── localization/               # pt_BR, en
+├── tests/
+│   ├── unit/                       # espelha game/core
+│   ├── fixtures/saves/             # saves congelados de cada versão
+│   ├── simulation/                 # ex.: 100 mil giros do NEXUS
+│   └── benchmark/                  # cenas de medição de desempenho
+├── tools/                          # validate_content.gd, validate_model.gd
+└── docs/
+    ├── decisions/                  # ADR-001, ADR-002…
+    ├── narrativa/                  # lore, personagens, capítulos (em construção)
+    ├── perf/                       # medições por fase
+    ├── CREDITOS.md                 # atribuições exigidas por licenças
+    └── *.md
+```
+
+Fora do repositório (pasta em nuvem): `.blend` de trabalho, texturas-mestre 4K, conceitos e imagens de entrada, exportações brutas da IA e provas de licença.
