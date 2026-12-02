@@ -6,6 +6,7 @@ extends Node
 const SMOKE_SLOT: int = 99
 const PORTAL_SCENE: String = "res://game/scenes/dev/portal_test.tscn"
 const BOOT_SCENE: String = "res://game/scenes/boot/boot.tscn"
+const EXPEDITION_SCENE: String = "res://game/scenes/dev/expedition_test.tscn"
 const NEXUS_SCENE: String = "res://game/scenes/nexus/nexus_screen.tscn"
 
 var _failures: PackedStringArray = PackedStringArray()
@@ -79,6 +80,11 @@ func _run() -> void:
 	_check(GameState.nexus.spins == 9 and GameState.nexus.last_reels[GameState.FIRST_FREQUENCY] == reels_before, "NEXUS: estado restaurado")
 	var err0: Error = await SceneRouter.change_to(NEXUS_SCENE)
 	_check(err0 == OK and get_tree().current_scene.name == "NexusScreen", "NEXUS: tela abre")
+
+	var err_exp: Error = await SceneRouter.change_to(EXPEDITION_SCENE)
+	_check(err_exp == OK and get_tree().current_scene.name == "ExpeditionTest", "expedição: cena abre")
+	var exp_scene: Node = get_tree().current_scene
+	_check(exp_scene.get("player") != null and exp_scene.get("portal") != null, "expedição: jogador e portal criados")
 
 	# Troca de cenas com transição de portal
 	var err: Error = await SceneRouter.change_to(PORTAL_SCENE)

@@ -37,6 +37,15 @@ func _ready() -> void:
 	s.call("_show_codex")
 	await _wait(0.5)
 	await _shot("nexus_codice")
+	s.queue_free()
+	var ex: Node3D = load("res://game/scenes/dev/expedition_test.tscn").instantiate()
+	add_child(ex)
+	await _wait(1.5)
+	await _shot("expedicao_inicio")
+	var p: PlayerController = ex.get("player")
+	p.global_position = Vector3(0, 0.1, -9)
+	await _wait(1.2)
+	await _shot("expedicao_portal")
 	get_tree().quit()
 
 

@@ -17,6 +17,7 @@ var restart_required: bool = false
 
 func _ready() -> void:
 	get_tree().root.theme = AlienyxTheme.get_theme()
+	InputActions.ensure()
 	get_tree().root.size_changed.connect(_apply_3d_scale)
 	_load_profiles()
 	_load()

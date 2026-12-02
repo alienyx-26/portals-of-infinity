@@ -142,3 +142,6 @@ NEXUS_RESOURCES_EMPTY,Ainda nada além de energia e cristais. Continue sintoniza
 NEXUS_RES_WORLDS,Coordenadas de mundos,World coordinates
 NEXUS_RES_BONDS,Vínculos da tripulação,Crew bonds
 NEXUS_RES_TACTICAL,Bônus de combate guardados,Saved battle bonuses
+MENU_TEST_EXPEDITION,Testar expedição,Test expedition
+EXPEDITION_TITLE,Planalto dos Construtores,Builders' Plateau
+EXPEDITION_CONTROLS,WASD andar · Shift correr · Espaço pular · clique e mova o mouse para girar a câmera · Esc solta o mouse · entre no portal,WASD move · Shift run · Space jump · click and move the mouse to turn the camera · Esc frees the mouse · walk into the portal

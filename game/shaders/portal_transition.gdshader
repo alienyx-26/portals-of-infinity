@@ -3,8 +3,8 @@
 shader_type canvas_item;
 
 uniform float progress : hint_range(0.0, 1.0) = 0.0;
-uniform vec4 core_color : source_color = vec4(0.02, 0.0, 0.08, 1.0);
-uniform vec4 ring_color : source_color = vec4(0.35, 0.85, 1.0, 1.0);
+uniform vec4 core_color : source_color = vec4(0.067, 0.075, 0.114, 1.0);   // Obsidian
+uniform vec4 ring_color : source_color = vec4(0.612, 0.541, 0.902, 1.0);   // violeta claro da paleta
 uniform float ring_width = 0.06;
 uniform vec2 aspect = vec2(1.7778, 1.0);
 
