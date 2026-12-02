@@ -27,7 +27,7 @@ Atualizado em: 02/12/2026 — **Fase 0 aprovada**; Fase 1 em andamento (1.1 a 1.
 | 1.4 ContentRegistry | ✅ testado no iMac: `ContentCatalog`, `ContentLoader`, manifesto `base`, `tools/validate_content.gd`; 7 testes |
 | 1.5 SaveService | ✅ testado no iMac: envelope + checksum, escrita atômica, 2 backups, perfil, migrações, quarentena, seções órfãs, save congelado; 18 testes |
 | 1.6 SceneRouter + perfis + localização | ✅ testado no iMac: transição de portal, 4 perfis (ADR-004), pt-BR/en, menu provisório; fumaça 22/22. Troca automática de renderer fica para a Fase 8 |
-| 1.7 Backup ativo (GitHub + Google Drive) | ⏳ |
+| 1.7 Backup ativo (GitHub + Google Drive) | 🟡 scripts prontos e testados fora do iMac (`tools/backup_monthly.sh`, `tools/restore_test.sh`); falta: criar pasta no Drive, primeiro backup + restauração no iMac |
 
 ## Código
 Fundação técnica da Fase 1 escrita (sem nenhuma mecânica de jogo ainda):
@@ -42,4 +42,3 @@ Ferramentas instaladas no iMac: Godot 4.7.2, Git LFS 3.8.1. Incluído no projeto
 - Definir orçamento de Git LFS em US$ 0 no GitHub (Settings → Billing → Budgets)
 - Confirmar 2FA na conta alienyx-26
 - Token do GitHub sem data de expiração: considerar trocar por validade de 1 ano
-- Criar pasta `PortaisDoInfinito/` no Google Drive (etapa 1.7)

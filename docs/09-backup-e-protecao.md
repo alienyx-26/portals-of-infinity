@@ -30,8 +30,8 @@ Por que dois provedores: se a conta do GitHub tiver problema, o Google Drive tem
 | Ao fim de cada etapa | Tag de versão (`fase1-etapa3`) |
 | Ao fim de cada fase | Tag `fase-N-concluida` + export de build de teste guardado fora do repositório |
 | Semanal | Conferir uso do LFS no GitHub e sincronização do Google Drive |
-| Mensal | `git bundle` do repositório + zip de `assets/` enviados ao Google Drive |
-| Mensal | **Teste de restauração**: clonar o repositório numa pasta temporária, abrir no Godot, rodar os testes. Backup que nunca foi restaurado não é backup confiável |
+| Mensal | `bash tools/backup_monthly.sh` (gera `~/PortalsBackups/AAAA-MM-DD/` com bundle Git + zip dos arquivos LFS) → `bash tools/restore_test.sh` → arrastar a pasta para `PortaisDoInfinito/backups` no Google Drive (site drive.google.com) |
+| Mensal | **Teste de restauração**: `bash tools/restore_test.sh` restaura o backup mais recente numa pasta temporária e roda todos os testes. Backup que nunca foi restaurado não é backup confiável |
 
 ## 4. Proteção contra perda por erro
 - Trabalho novo sempre em branch (`feature/nexus-ui`), mesclado na `main` só com testes passando.
@@ -45,3 +45,12 @@ Por que dois provedores: se a conta do GitHub tiver problema, o Google Drive tem
 
 ## 6. Disco do iMac (pré-requisito)
 Com o disco 99% cheio, nenhuma rotina acima funciona. Meta: **≥ 30 GB livres** antes da Fase 1, e manter acima de 20 GB durante o desenvolvimento.
+
+## 7. Restauração manual (se o iMac ou o GitHub falharem)
+Numa pasta vazia, com a pasta do backup baixada do Google Drive:
+1. `GIT_LFS_SKIP_SMUDGE=1 git clone portals-of-infinity.bundle portals-of-infinity`
+2. `cd portals-of-infinity`
+3. `unzip -o ../assets.zip`
+4. `bash tools/run_tests.sh` → deve terminar com `RESULTADO: TUDO OK`
+
+`GIT_LFS_SKIP_SMUDGE=1` é necessário: sem ele, o Git LFS tentaria baixar os arquivos grandes de um servidor que não existe e o clone falharia; os arquivos reais vêm do `assets.zip`.
