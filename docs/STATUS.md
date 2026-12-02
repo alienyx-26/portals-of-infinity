@@ -2,7 +2,7 @@
 
 Legenda: ✅ testado · 🟡 implementado (não testado) · 📄 documentado · ⏳ pendente
 
-Atualizado em: 02/12/2026 — **Fase 0 aprovada**; Fase 1 em andamento (etapa 1.1 concluída)
+Atualizado em: 02/12/2026 — **Fase 0 aprovada**; Fase 1 em andamento (1.1 concluída, 1.2 em andamento)
 
 ## Fase 0 — Fundação
 | Item | Estado |
@@ -22,7 +22,7 @@ Atualizado em: 02/12/2026 — **Fase 0 aprovada**; Fase 1 em andamento (etapa 1.
 | Etapa | Estado |
 |---|---|
 | 1.1 Instalar Godot 4.7.2 + Git LFS + repositório | ✅ concluído em 02/12/2026 — Godot 4.7.2, Git 2.50.1, Git LFS 3.8.1 (checksum verificado); repositório privado `alienyx-26/portals-of-infinity` com primeiro push (commit `d9001fc`); identidade Git local `bubblytunesstories@gmail.com` |
-| 1.2 Teste de renderer | ⏳ próxima |
+| 1.2 Teste de renderer | 🟡 executado no iMac: os 3 renderers passaram (Mobile 123 FPS, Forward+ 76, Compatibility 111). Abertura com cache quente ~1 s. Proposta: Médio = Mobile, Alto = Forward+, Baixo = Compatibility. Falta: aprovação do Franco e commit |
 | 1.3 Estrutura + autoloads + GUT | ⏳ |
 | 1.4 ContentRegistry | ⏳ |
 | 1.5 SaveService | ⏳ |
@@ -30,7 +30,7 @@ Atualizado em: 02/12/2026 — **Fase 0 aprovada**; Fase 1 em andamento (etapa 1.
 | 1.7 Backup ativo (GitHub + Google Drive) | ⏳ |
 
 ## Código
-Nenhum código do jogo foi escrito. Nenhum projeto Godot foi criado. Ferramentas instaladas: Godot 4.7.2, Git LFS 3.8.1 (02/12/2026).
+Nenhum código do jogo foi escrito. Projeto Godot criado (`project.godot`) apenas com a cena de benchmark `tests/benchmark/renderer_probe.tscn` e o script `tools/run_renderer_probe.sh`. Ferramentas instaladas: Godot 4.7.2, Git LFS 3.8.1 (02/12/2026).
 
 ## Pendências de configuração
 - Definir orçamento de Git LFS em US$ 0 no GitHub (Settings → Billing → Budgets)

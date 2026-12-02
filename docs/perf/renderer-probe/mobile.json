@@ -1,0 +1,26 @@
+{
+  "adapter": "AMD Radeon Pro 560X",
+  "adapter_api": "1.2.334",
+  "adapter_vendor": "AMD",
+  "avg_fps": 123.3,
+  "completed": true,
+  "duration_s": 180.0,
+  "first_frame_ms_since_start": 10257,
+  "frames_measured": 21585,
+  "godot_version": "4.7.2-stable (official)",
+  "hitches_over_100ms": 3,
+  "label": "mobile",
+  "low_1pct_fps": 110.5,
+  "peak_draw_calls": 53,
+  "peak_static_mem_mb": 47.3,
+  "peak_video_mem_mb": 148.6,
+  "rendering_driver": "vulkan",
+  "rendering_method": "mobile",
+  "resolution": "1920x1012",
+  "screenshots": [
+    "mobile_010s.png",
+    "mobile_090s.png",
+    "mobile_170s.png"
+  ],
+  "worst_frame_ms": 145.7
+}

@@ -12,11 +12,15 @@ No Mac, o driver Metal nativo do Godot é exclusivo de Apple Silicon. No iMac In
 3. Qualidade definida por **perfis em dados** (Baixo, Médio, Alto, Ultra), com renderer escolhido na inicialização.
 4. Assets e iluminação preparados para o perfil Alto (Forward+) desde já, sem depender dele para jogabilidade.
 
-## Resultado do teste
-_(a preencher na Fase 1)_
+## Resultado do teste (02/12/2026, iMac Radeon Pro 560X, Godot 4.7.2, 1080p)
 
-| Renderer | Abriu | Artefatos | FPS médio | 1% low | RAM | Veredito |
+| Renderer | Abriu | Artefatos | FPS médio | 1% low | VRAM | Veredito |
 |---|---|---|---|---|---|---|
-| Compatibility | | | | | | |
-| Mobile | | | | | | |
-| Forward+ | | | | | | |
+| Compatibility | ✅ | nenhum (imagem lavada) | 111,1 | 96,0 | 52 MB | Passa — perfil **Baixo** |
+| Mobile | ✅ | nenhum | **123,3** | **110,5** | 149 MB | Passa — **perfil Médio (iMac)** |
+| Forward+ | ✅ | nenhum | 75,6 | 65,5 | 217 MB | Passa — perfil **Alto** |
+
+Detalhes e observações: `docs/perf/renderer-probe-imac.md`.
+
+**Decisão proposta (aguardando aprovação do Franco):** Médio = Mobile; Alto = Forward+; Baixo = Compatibility.
+Abertura: cache frio Mobile 10 s / Forward+ 32 s; **cache quente Mobile 1,0 s / Forward+ 0,85 s** — custo só na primeira execução (pré-compilação de shaders prevista para a Fase 8).

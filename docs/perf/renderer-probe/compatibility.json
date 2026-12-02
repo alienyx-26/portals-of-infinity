@@ -1,0 +1,26 @@
+{
+  "adapter": "AMD Radeon Pro 560X OpenGL Engine",
+  "adapter_api": "4.1 ATI-7.0.24",
+  "adapter_vendor": "ATI Technologies Inc.",
+  "avg_fps": 111.1,
+  "completed": true,
+  "duration_s": 180.0,
+  "first_frame_ms_since_start": 1160,
+  "frames_measured": 19445,
+  "godot_version": "4.7.2-stable (official)",
+  "hitches_over_100ms": 3,
+  "label": "compatibility",
+  "low_1pct_fps": 96.0,
+  "peak_draw_calls": 170,
+  "peak_static_mem_mb": 38.7,
+  "peak_video_mem_mb": 52.3,
+  "rendering_driver": "opengl3",
+  "rendering_method": "gl_compatibility",
+  "resolution": "1920x1012",
+  "screenshots": [
+    "compatibility_010s.png",
+    "compatibility_090s.png",
+    "compatibility_170s.png"
+  ],
+  "worst_frame_ms": 148.4
+}

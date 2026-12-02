@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.2.334 - Forward+ - Using Device #0: AMD - AMD Radeon Pro 560X
+
+[probe] start label=forward_plus duration=180
+[mvk-error] VK_INCOMPLETE: Error writing pipeline cache data: Failed to write 4 bytes to output stream! Wrote 0
+[probe] done label=forward_plus avg_fps=75.6 low1=65.5 -> /Users/francobilar/portals-of-infinity/docs/perf/renderer-probe/forward_plus.json
