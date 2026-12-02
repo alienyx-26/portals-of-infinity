@@ -2,7 +2,7 @@
 
 Legenda: ✅ testado · 🟡 implementado (não testado) · 📄 documentado · ⏳ pendente
 
-Atualizado em: 02/12/2026 — **Fase 0 aprovada**; Fase 1 autorizada
+Atualizado em: 02/12/2026 — **Fase 0 aprovada**; Fase 1 em andamento (etapa 1.1 concluída)
 
 ## Fase 0 — Fundação
 | Item | Estado |
@@ -21,8 +21,8 @@ Atualizado em: 02/12/2026 — **Fase 0 aprovada**; Fase 1 autorizada
 ## Fase 1 — Esqueleto técnico
 | Etapa | Estado |
 |---|---|
-| 1.1 Instalar Godot 4.7.2 + Git LFS + repositório | ⏳ em andamento — Godot 4.7.2 ✅, Git 2.50.1 ✅, Git LFS 3.8.1 ✅ (checksum verificado), repositório local `~/portals-of-infinity` ✅ com `.gitignore`/`.gitattributes` e docs; falta envio ao GitHub |
-| 1.2 Teste de renderer | ⏳ |
+| 1.1 Instalar Godot 4.7.2 + Git LFS + repositório | ✅ concluído em 02/12/2026 — Godot 4.7.2, Git 2.50.1, Git LFS 3.8.1 (checksum verificado); repositório privado `alienyx-26/portals-of-infinity` com primeiro push (commit `d9001fc`); identidade Git local `bubblytunesstories@gmail.com` |
+| 1.2 Teste de renderer | ⏳ próxima |
 | 1.3 Estrutura + autoloads + GUT | ⏳ |
 | 1.4 ContentRegistry | ⏳ |
 | 1.5 SaveService | ⏳ |
@@ -31,3 +31,9 @@ Atualizado em: 02/12/2026 — **Fase 0 aprovada**; Fase 1 autorizada
 
 ## Código
 Nenhum código do jogo foi escrito. Nenhum projeto Godot foi criado. Ferramentas instaladas: Godot 4.7.2, Git LFS 3.8.1 (02/12/2026).
+
+## Pendências de configuração
+- Definir orçamento de Git LFS em US$ 0 no GitHub (Settings → Billing → Budgets)
+- Confirmar 2FA na conta alienyx-26
+- Token do GitHub sem data de expiração: considerar trocar por validade de 1 ano
+- Criar pasta `PortaisDoInfinito/` no Google Drive (etapa 1.7)
