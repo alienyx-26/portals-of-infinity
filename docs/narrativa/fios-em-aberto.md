@@ -32,3 +32,8 @@ Ideias que fazem parte do universo, mas **ainda não são canônicas**. Cada fio
 - O **desenho do símbolo dentro do jogo** precisa ser um glifo próprio e original, que funcione sozinho (gravado em pedra, brilhando num artefato), separado da arte de capa. Isso também resolve a semelhança do anel com chevrons apontada no logo atual.
 - O símbolo final deve ser legível em tamanho pequeno (ícone, entalhe) e grande (tela de título).
 - Quando a direção de arte começar (Fase 3+), o símbolo entra como **primeiro asset de identidade** a ser desenhado.
+
+### Atualização 02/12/2026
+- **Escrita dos construtores aprovada** (12 glifos v0.1, `assets/reference/02-glifos/`): traço reto, lintel no topo, sem anéis completos.
+- **"O Sinal"** (dois chevrons que se encontram num ponto de luz) aprovado como o símbolo dos construtores dentro do universo. O mistério de quem eles foram continua aberto.
+- **Forma do portal:** três monólitos flutuantes (`assets/reference/03-formas/portal-monolitos-v1.jpg`), não um anel.

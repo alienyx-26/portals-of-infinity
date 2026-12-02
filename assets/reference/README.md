@@ -27,11 +27,11 @@ Fonte da verdade de cores, fontes e regras: `docs/13-identidade-visual.md`.
 |---|---|---|---|---|
 | 00-paleta-materiais/00-paleta.png | Script `_tools/boards.py` | 2026-12-02 | Claude, a partir do guia v1.0 | aprovado |
 | 01-tipografia/01-tipografia.png | Script `_tools/boards.py` | 2026-12-02 | Claude; fontes Orbitron e Inter (SIL OFL) | aprovado |
-| 02-glifos/02-glifos.png | Script `_tools/glyphs.py` | 2026-12-02 | Claude, design original | proposta v0.1 |
-| 02-glifos/02b-inscricao.png | Script `_tools/glyphs.py` | 2026-12-02 | Claude, design original | proposta v0.1 |
+| 02-glifos/02-glifos.png | Script `_tools/glyphs.py` | 2026-12-02 | Claude, design original | aprovado (Franco, 02/12/2026) |
+| 02-glifos/02b-inscricao.png | Script `_tools/glyphs.py` | 2026-12-02 | Claude, design original | aprovado (Franco, 02/12/2026) |
 | 00-paleta-materiais/materiais-v1.jpg | Gemini | 2026-12-02 | Franco, prompt 3 | aprovado |
 | 04-personagens/explorador-v1.jpg | Gemini | 2026-12-02 | Franco, prompt 4 | aprovado — alvo do 1º personagem no Tripo |
 | 04-personagens/criatura-guardia-v1.jpg | Gemini | 2026-12-02 | Franco, prompt 5 | aprovado |
 | 03-formas/portal-monolitos-v1.jpg | Gemini | 2026-12-02 | Franco, prompt 2 | aprovado — forma oficial do portal; trocar inscrições pelos glifos próprios |
-| 05-clima/ruinas-v1.png | ChatGPT (a confirmar) | 2026-12-02 | Franco, prompt 1 | referência só de clima (luz, névoa, escala); portal circular e glifos em círculo NÃO valem |
-| _descartados/logo-anel-v1.png | ChatGPT (a confirmar) | 2026-12-02 | Franco | descartado — anel com inscrições e peça em V no topo (risco de semelhança) e neon saturado |
+| 05-clima/ruinas-v1.png | ChatGPT | 2026-12-02 | Franco, prompt 1 | referência só de clima (luz, névoa, escala); portal circular e glifos em círculo NÃO valem |
+| _descartados/logo-anel-v1.png | ChatGPT | 2026-12-02 | Franco | descartado — anel com inscrições e peça em V no topo (risco de semelhança) e neon saturado |

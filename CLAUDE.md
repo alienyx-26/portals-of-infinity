@@ -15,6 +15,7 @@ Jogo independente de aventura cinematográfica (ficção científica + fantasia)
 
 ## Stack aprovada (ver `docs/decisions/`)
 - Engine: **Godot 4.7.2-stable** (`ADR-001`), edição padrão, sem .NET
+- Blender: **4.5.17 LTS** (instalado via Homebrew em /Applications). Linha 4.5 é a última com suporte a Mac Intel; não atualizar para 5.x no iMac.
 - Linguagem: GDScript com tipagem estática (`var hp: int`, `func f() -> void`)
 - Renderer: definido por medição no iMac (`ADR-004`); qualidade por perfis Baixo/Médio/Alto/Ultra
 - Testes: GUT 9.7.1 (versão para Godot 4.7.x), executados em modo headless + teste de fumaça (`tests/smoke`)
