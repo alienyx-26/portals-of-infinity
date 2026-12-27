@@ -142,6 +142,98 @@ NEXUS_RESOURCES_EMPTY,Ainda nada além de energia e cristais. Continue sintoniza
 NEXUS_RES_WORLDS,Coordenadas de mundos,World coordinates
 NEXUS_RES_BONDS,Vínculos da tripulação,Crew bonds
 NEXUS_RES_TACTICAL,Bônus de combate guardados,Saved battle bonuses
-MENU_TEST_EXPEDITION,Testar expedição,Test expedition
+MENU_TEST_EXPEDITION,A Vigília (protótipo),The Vigil (prototype)
 EXPEDITION_TITLE,Planalto dos Construtores,Builders' Plateau
-EXPEDITION_CONTROLS,WASD andar · Shift correr · Espaço pular · clique e mova o mouse para girar a câmera · Esc solta o mouse · entre no portal,WASD move · Shift run · Space jump · click and move the mouse to turn the camera · Esc frees the mouse · walk into the portal
+EXPEDITION_CONTROLS,WASD andar · Shift correr · Espaço pular · clique e mova o mouse para girar a câmera · E interagir · Esc solta o mouse,WASD move · Shift run · Space jump · click and move the mouse to turn the camera · E interact · Esc frees the mouse
+CAMP_TITLE,A Vigília,The Vigil
+CAMP_MATERIALS,Energia %d · Cristais %d · Sucata %d · Liga %d · Amostras %d · Fragmentos %d,Energy %d · Crystals %d · Scrap %d · Alloy %d · Samples %d · Fragments %d
+CAMP_PROMPT_NEXUS,E — Usar o NEXUS,E — Use the NEXUS
+CAMP_PROMPT_BUILDING,E — %s,E — %s
+CAMP_DIARIES,Diários,Journals
+CAMP_DEV_MATERIALS,+ materiais (teste),+ materials (test)
+CAMP_DEV_GIVEN,Materiais de teste adicionados (as missões ainda não existem).,Test materials added (missions don't exist yet).
+CAMP_GOT_ENERGY,+%d Energia,+%d Energy
+CAMP_GOT_BIOSAMPLE,+%d Amostra Biológica,+%d Biosample
+CAMP_GOT_RELIC,+1 Fragmento de Relíquia,+1 Relic Fragment
+CAMP_GOT_DIARY_LOCKED,Página de diário encontrada — danificada demais. O Scriptorium poderá decifrá-la.,Journal page found — too damaged. The Scriptorium could decipher it.
+CAMP_GOT_DIARY_READ,Página de diário encontrada! Leia em Diários.,Journal page found! Read it in Journals.
+CAMP_BUILT,%s — nível %d!,%s — level %d!
+CAMP_PORTAL_SLEEPING,O portal está adormecido. A Torre de Ressonância poderá despertá-lo.,The gate is dormant. The Resonance Spire could wake it.
+CAMP_PORTAL_STIRRING,O portal vibra… a rota para o primeiro mundo chega na próxima fase do desenvolvimento.,The gate hums… the route to the first world arrives in the next development phase.
+CAMP_CLOSE,Fechar,Close
+CAMP_LEVEL,Nível %d de %d,Level %d of %d
+CAMP_NOW,Agora:,Now:
+CAMP_NEXT,Próximo nível:,Next level:
+CAMP_COST,Custo (você tem / precisa):,Cost (you have / need):
+CAMP_REQUIRES,Requer %s nível %d,Requires %s level %d
+CAMP_BUILD,Construir,Build
+CAMP_UPGRADE,Melhorar,Upgrade
+CAMP_MAXED,Nível máximo alcançado.,Maximum level reached.
+CAMP_MAXED_BUTTON,Completo,Complete
+CAMP_DIARIES_COUNT,%d de %d páginas encontradas,%d of %d pages found
+CAMP_DIARIES_NONE,Nenhuma página encontrada ainda. Explore o Planalto.,No pages found yet. Explore the Plateau.
+CAMP_DIARIES_LOCKED,As páginas estão danificadas pelo frio e pelo tempo. Construa o Scriptorium para decifrá-las.,The pages are damaged by cold and time. Build the Scriptorium to decipher them.
+CAMP_DIARIES_INTRO,"Páginas de um diário de expedição — a letra é antiga, a tinta quase sumiu.","Pages from an expedition journal — the handwriting is old, the ink nearly gone."
+CAMP_SANCTUM,Santuário do NEXUS,Nexus Sanctum
+CAMP_SANCTUM_DESC,"Restaurar a máquina ancestral. Quanto mais restaurada, mais ela revela — e mais parece observar vocês.","Restore the ancient machine. The more it is restored, the more it reveals — and the more it seems to watch you."
+CAMP_SANCTUM_L1,O NEXUS passa a reagir com falas ao que acontece.,The NEXUS starts reacting with words to what happens.
+CAMP_SANCTUM_L2,O Códice mostra a forma das combinações ainda não descobertas.,The Codex shows the shape of undiscovered combinations.
+CAMP_SANCTUM_L3,Uma nova frequência desperta (chega com o conteúdo da próxima fase).,A new frequency awakens (arrives with next phase's content).
+CAMP_HEARTH,Fogueira,The Hearth
+CAMP_HEARTH_DESC,"Onde a tripulação se reúne, descansa e cria laços.","Where the crew gathers, rests and bonds."
+CAMP_HEARTH_L1,Vagas para 2 tripulantes.,Room for 2 crew members.
+CAMP_HEARTH_L2,Vagas para 4 tripulantes.,Room for 4 crew members.
+CAMP_HEARTH_L3,Vagas para 6 tripulantes e cenas de vínculo (o recrutamento chega na Fase 3).,Room for 6 crew members and bonding scenes (recruiting arrives in Phase 3).
+CAMP_FORGE,Forja,The Forge
+CAMP_FORGE_DESC,Equipamento para as expedições pelos portais.,Gear for expeditions through the gates.
+CAMP_FORGE_L1,Ferramentas básicas de expedição.,Basic expedition tools.
+CAMP_FORGE_L2,Proteção contra o perigo de um mundo (chega com os mundos).,Protection against a world's hazard (arrives with the worlds).
+CAMP_FORGE_L3,Equipamento avançado (chega com o combate).,Advanced gear (arrives with combat).
+CAMP_SCRIPTORIUM,Scriptorium,Scriptorium
+CAMP_SCRIPTORIUM_DESC,"Estudar diários, inscrições e tudo o que a exploração traz.","Study journals, inscriptions and everything exploration brings back."
+CAMP_SCRIPTORIUM_L1,Os diários encontrados podem ser lidos.,Found journals can be read.
+CAMP_SCRIPTORIUM_L2,Decifrar páginas da história dos Construtores (chega com a campanha).,Decipher pages of the Builders' story (arrives with the campaign).
+CAMP_SCRIPTORIUM_L3,Transformar coordenadas em rotas seguras.,Turn coordinates into safe routes.
+CAMP_SPIRE,Torre de Ressonância,Resonance Spire
+CAMP_SPIRE_DESC,Afina a ressonância do portal para abrir caminho a novos mundos.,Tunes the gate's resonance to open the way to new worlds.
+CAMP_SPIRE_L1,Desperta o portal e estabiliza a primeira rota (o primeiro mundo chega na próxima fase).,Wakes the gate and stabilizes the first route (the first world arrives next phase).
+CAMP_SPIRE_L2,Estabiliza uma segunda rota.,Stabilizes a second route.
+CAMP_SPIRE_L3,Estabiliza uma terceira rota.,Stabilizes a third route.
+DIARY_1897_1_TITLE,Diário de bordo — 14 de março de 1897,"Ship's log — March 14, 1897"
+DIARY_1897_1,"O gelo cantou esta noite. Não há outra palavra. Os instrumentos giraram sem rumo e, sob nossos pés, algo respondeu ao canto.","The ice sang tonight. There is no other word. The instruments spun aimlessly and, beneath our feet, something answered the song."
+DIARY_1897_2_TITLE,Diário de bordo — 2 de abril de 1897,"Ship's log — April 2, 1897"
+DIARY_1897_2,"Encontramos os mesmos sinais gravados na pedra sob a geleira: traços retos, uma linha no alto de cada um. O cientista diz que é escrita. Eu digo que é um aviso.","We found the same signs carved in the stone beneath the glacier: straight strokes, a line atop each one. The scientist says it is writing. I say it is a warning."
+DIARY_1897_3_TITLE,Diário de bordo — data ilegível,Ship's log — date illegible
+DIARY_1897_3,"Três pedras flutuam sobre o vazio e entre elas há luz. Os homens querem voltar. Eu quero atravessar. Se alguém ler isto, saiba: ela já nos viu.","Three stones float above the void and between them there is light. The men want to turn back. I want to cross. If anyone reads this, know: it has already seen us."
+NEXUS_VOICE_NOTHING_1,…ainda não.,…not yet.
+NEXUS_VOICE_NOTHING_2,Os símbolos hesitam. Eu também.,The symbols hesitate. So do I.
+NEXUS_VOICE_NOTHING_3,Continue. Estou ouvindo.,Go on. I am listening.
+NEXUS_VOICE_COMMON_1,Um eco pequeno. Mas é seu.,A small echo. But it is yours.
+NEXUS_VOICE_COMMON_2,Reconheço este padrão.,I recognize this pattern.
+NEXUS_VOICE_COMMON_3,Assim começam as coisas grandes.,This is how great things begin.
+NEXUS_VOICE_RARE_1,Há muito tempo ninguém me tocava assim.,No one has touched me like this in a long time.
+NEXUS_VOICE_RARE_2,Vocês aprendem rápido.,You learn quickly.
+NEXUS_VOICE_RARE_3,Os Construtores também sorriam quando isto acontecia.,"The Builders smiled too, when this happened."
+NEXUS_VOICE_LEGENDARY_1,Agora vocês me veem.,Now you see me.
+NEXUS_VOICE_LEGENDARY_2,Agora vocês me veem.,Now you see me.
+NEXUS_VOICE_LEGENDARY_3,Agora vocês me veem.,Now you see me.
+NEXUS_VOICE_NEW_1,Algo novo. Vou lembrar disso.,Something new. I will remember this.
+NEXUS_VOICE_NEW_2,Mais uma página que vocês recuperaram.,Another page you have recovered.
+NEXUS_VOICE_NEW_3,Vocês não são os primeiros a descobrir isto.,You are not the first to discover this.
+NEXUS_VOICE_BUILD_1,Vocês constroem perto de mim. Interessante.,You build close to me. Interesting.
+NEXUS_VOICE_BUILD_2,Ficam. Os outros não ficaram.,You stay. The others did not.
+NEXUS_VOICE_BUILD_3,Este lugar já foi assim antes.,This place was like this once before.
+NEXUS_SILHOUETTE,Forma:,Shape:
+NEXUS_SIL_ANY,qualquer,any
+NEXUS_SIL_SAME,mesma categoria,same category
+NEXUS_SIL_EXACT,símbolo exato,exact symbol
+NEXUS_CAT_WARRIOR,guerreiro,warrior
+NEXUS_CAT_CREATURE,criatura,creature
+NEXUS_CAT_WEAPON,arma,weapon
+NEXUS_CAT_ARTIFACT,artefato,artifact
+NEXUS_CAT_CRYSTAL,cristal,crystal
+NEXUS_CAT_ENERGY,energia,energy
+NEXUS_CAT_PORTAL,portal,portal
+NEXUS_CAT_POWER,poder,power
+CAMP_TAG_EMPTY,NÃO CONSTRUÍDO,NOT BUILT
+CAMP_TAG_LEVEL,NÍVEL %d,LEVEL %d

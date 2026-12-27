@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CampBuildingDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/core/camp/camp_building_def.gd" id="1_camp"]
+
+[resource]
+script = ExtResource("1_camp")
+id = "camp.hearth"
+name_key = "CAMP_HEARTH"
+desc_key = "CAMP_HEARTH_DESC"
+slot = 1
+levels = Array[Dictionary]([{"cost": {"scrap": 6}, "effect_key": "CAMP_HEARTH_L1"}, {"cost": {"scrap": 12, "alloy": 4}, "effect_key": "CAMP_HEARTH_L2"}, {"cost": {"scrap": 20, "alloy": 10, "biosample": 3}, "effect_key": "CAMP_HEARTH_L3", "requires": {"base:camp.forge": 2}}])

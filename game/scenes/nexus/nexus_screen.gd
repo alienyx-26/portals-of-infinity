@@ -33,6 +33,7 @@ var _particles: CPUParticles2D
 var _pending: NexusSpinResult
 var _stopped_count: int = 0
 var _flash_rect: ColorRect
+var _voice_label: Label
 
 
 func _ready() -> void:
@@ -73,7 +74,7 @@ func _build() -> void:
 	col.add_child(top)
 	var back := _button(top, "MENU_BACK", func() -> void:
 		if not busy:
-			SceneRouter.change_to(BOOT_SCENE))
+			SceneRouter.change_to(GameState.return_scene if GameState.return_scene != "" else BOOT_SCENE))
 	back.custom_minimum_size = Vector2(160, 48)
 	var title := _label(top, 40)
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -158,6 +159,10 @@ func _build() -> void:
 	# Barra inferior
 	_status_label = _label(col, 22, HORIZONTAL_ALIGNMENT_CENTER)
 	_status_label.add_theme_color_override("font_color", AlienyxTheme.GOLD_LIGHT)
+	# A voz do NEXUS (Santuário nível 1 na Vigília): reage ao que acontece, sem mudar as chances.
+	_voice_label = _label(col, 19, HORIZONTAL_ALIGNMENT_CENTER)
+	_voice_label.add_theme_color_override("font_color", AlienyxTheme.VIOLET_LIGHT)
+	_voice_label.add_theme_font_override("font", AlienyxTheme.text_font(400))
 	var bottom := HBoxContainer.new()
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
 	bottom.add_theme_constant_override("separation", 20)
@@ -229,6 +234,7 @@ func _on_spin() -> void:
 	if busy or freq_id == "":
 		return
 	_res_before_spin = GameState.nexus.resonance
+	_voice_label.text = ""
 	_shown_crystals = GameState.wallet.crystals
 	var r: NexusSpinResult = machine.spin(freq_id, lock_index)
 	if not r.ok:
@@ -334,6 +340,22 @@ func _show_result(r: NexusSpinResult) -> void:
 	if r.lock_refunded:
 		_add_row(tr("NEXUS_LOCK_REFUNDED"), "", AlienyxTheme.TEXT_DIM)
 	_reveal_rows()
+	_voice_label.text = voice_line(r)
+
+
+## Fala do NEXUS para um resultado (vazia se o Santuário ainda não foi restaurado).
+func voice_line(r: NexusSpinResult) -> String:
+	if not CampService.nexus_speaks(GameState.camp):
+		return ""
+	var pool: String = "NOTHING"
+	if r.combo_id != "":
+		var tier: int = (ContentRegistry.get_def(r.combo_id) as NexusComboDef).tier
+		pool = "LEGENDARY" if tier == NexusTypes.Tier.LEGENDARY else ("RARE" if tier == NexusTypes.Tier.RARE else "COMMON")
+	if r.first_in_codex:
+		pool = "NEW"
+	var n: int = 3
+	var idx: int = 1 + (GameState.nexus.spins % n)
+	return "“%s”" % tr("NEXUS_VOICE_%s_%d" % [pool, idx])
 
 
 func _clear_rewards() -> void:
@@ -492,7 +514,25 @@ func _show_codex() -> void:
 		else:
 			t.append("[color=#%s][b]%s[/b] — %s[/color]" % [tier_col, tr("NEXUS_UNKNOWN"), tier_txt])
 			t.append("    [i]%s[/i]" % (tr(c.hint_key) if c.hint_key != "" else tr("NEXUS_NOT_DISCOVERED")))
+			if CampService.codex_shows_silhouettes(GameState.camp):
+				t.append("    [color=#%s]%s %s[/color]" % [AlienyxTheme.VIOLET_LIGHT.to_html(false), tr("NEXUS_SILHOUETTE"), silhouette(c)])
 	_open_overlay(tr("NEXUS_CODEX"), "\n".join(t))
+
+
+## Silhueta de uma combinação ainda não descoberta (Santuário nível 2): mostra a FORMA do padrão,
+## não os símbolos. Ex.: "[mesma categoria] [qualquer] [mesma categoria]".
+func silhouette(c: NexusComboDef) -> String:
+	var parts: PackedStringArray = PackedStringArray()
+	for p: String in c.pattern:
+		if p == "any":
+			parts.append("[%s]" % tr("NEXUS_SIL_ANY"))
+		elif p.begins_with("$"):
+			parts.append("[%s]" % tr("NEXUS_SIL_SAME"))
+		elif p.begins_with("cat:"):
+			parts.append("[%s]" % tr("NEXUS_CAT_" + p.substr(4).to_upper()))
+		else:
+			parts.append("[%s]" % tr("NEXUS_SIL_EXACT"))
+	return " ".join(parts)
 
 
 func _show_odds() -> void:

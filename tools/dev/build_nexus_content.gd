@@ -65,7 +65,7 @@ var COMBOS: Array = [
 		[{"type": "resource", "target": "scrap", "amount": 2}], false],
 	["mirror", ["$a", "any", "$a"], 15, T.COMMON,
 		[{"type": "resource", "target": "scrap", "amount": 1},
-		 {"type": "resource", "target": "biosample", "amount": 1}], false],
+		 {"type": "resource", "target": "alloy", "amount": 1}], false],
 ]
 
 

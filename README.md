@@ -26,6 +26,7 @@ Repositório: `github.com/alienyx-26/portals-of-infinity` (privado)
 | [docs/11-proposta-de-combate.md](docs/11-proposta-de-combate.md) | Proposta de combate tático (em avaliação) |
 | [docs/12-nexus-arquitetura.md](docs/12-nexus-arquitetura.md) | NEXUS: arquitetura da Fase 2 (implementada) |
 | [docs/13-identidade-visual.md](docs/13-identidade-visual.md) | Guia de identidade visual v1.0 + notas técnicas de adoção |
+| [docs/14-universo-compartilhado.md](docs/14-universo-compartilhado.md) | Universo compartilhado com o PROJECT ANTARCTICA + ideias propostas para o ALIENYX |
 | [docs/STATUS.md](docs/STATUS.md) | O que está implementado, testado e pendente |
 | [docs/decisions/](docs/decisions/) | Registros de decisão (ADR), incluindo o nome do jogo (ADR-006) |
 

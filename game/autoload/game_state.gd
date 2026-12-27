@@ -11,8 +11,11 @@ const START_CRYSTALS: int = 2
 var campaign: CampaignState = CampaignState.new()
 var wallet: Wallet = Wallet.new()
 var nexus: NexusState = NexusState.new()
+var camp: CampState = CampState.new()
 var profile: ProfileData = ProfileData.new()
 var nexus_rules: NexusRules
+## Cena para onde as telas voltam (ex.: o NEXUS volta para a Vigília se foi aberto de lá).
+var return_scene: String = ""
 
 var _playtime_accum: float = 0.0
 var counting_playtime: bool = false
@@ -23,6 +26,7 @@ func _ready() -> void:
 	SaveService.register_section(campaign)
 	SaveService.register_section(wallet)
 	SaveService.register_section(nexus)
+	SaveService.register_section(camp)
 	SaveService.set_profile(profile)
 	new_campaign()
 

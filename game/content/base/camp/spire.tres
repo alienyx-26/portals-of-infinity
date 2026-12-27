@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CampBuildingDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/core/camp/camp_building_def.gd" id="1_camp"]
+
+[resource]
+script = ExtResource("1_camp")
+id = "camp.spire"
+name_key = "CAMP_SPIRE"
+desc_key = "CAMP_SPIRE_DESC"
+slot = 4
+levels = Array[Dictionary]([{"cost": {"alloy": 6, "crystal": 2}, "effect_key": "CAMP_SPIRE_L1", "requires": {"base:camp.sanctum": 1}}, {"cost": {"alloy": 12, "crystal": 4}, "effect_key": "CAMP_SPIRE_L2", "requires": {"base:camp.scriptorium": 1}}, {"cost": {"alloy": 18, "crystal": 6, "relic_fragment": 2}, "effect_key": "CAMP_SPIRE_L3", "requires": {"base:camp.sanctum": 3}}])

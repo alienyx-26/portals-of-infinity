@@ -75,3 +75,8 @@ Ferramentas instaladas no iMac: Godot 4.7.2, Git LFS 3.8.1. Incluído no projeto
   - novo painel **Recursos**; botão de trava diz "Travar · 1 cristal".
 - Visual: paleta e fontes oficiais (doc 13) aplicadas em todas as telas; texto nítido em Retina (HiDPI ligado, 3D limitado a ~1920 px de largura).
 - Decisões do Franco (02/12/2026): glifos e "O Sinal" aprovados; **logo atual mantido no menu** (provisório até o redesenho, ver N2 do doc 13); imagens PNG da biblioteca confirmadas como geradas no ChatGPT.
+
+## 27/12/2026 — A Vigília (base que evolui), protótipo greybox
+- Universo compartilhado com o PROJECT ANTARCTICA registrado (doc 14); foco no ALIENYX.
+- Ideias aprovadas: inteligência que observa, diários, base que evolui, capítulos.
+- Vigília implementada em greybox (doc 15, seção 8). 64 testes unitários + fumaça OK no ambiente de desenvolvimento; falta rodar no iMac.

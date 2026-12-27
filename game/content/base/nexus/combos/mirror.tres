@@ -12,7 +12,7 @@ rewards = Array[Dictionary]([{
 "type": "resource"
 }, {
 "amount": 1,
-"target": "biosample",
+"target": "alloy",
 "type": "resource"
 }])
 name_key = "NEXUS_COMBO_MIRROR"

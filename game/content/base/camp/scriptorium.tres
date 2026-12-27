@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CampBuildingDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/core/camp/camp_building_def.gd" id="1_camp"]
+
+[resource]
+script = ExtResource("1_camp")
+id = "camp.scriptorium"
+name_key = "CAMP_SCRIPTORIUM"
+desc_key = "CAMP_SCRIPTORIUM_DESC"
+slot = 3
+levels = Array[Dictionary]([{"cost": {"scrap": 6, "biosample": 1}, "effect_key": "CAMP_SCRIPTORIUM_L1"}, {"cost": {"alloy": 6, "biosample": 3}, "effect_key": "CAMP_SCRIPTORIUM_L2"}, {"cost": {"alloy": 10, "biosample": 5, "relic_fragment": 1}, "effect_key": "CAMP_SCRIPTORIUM_L3", "requires": {"base:camp.sanctum": 2}}])

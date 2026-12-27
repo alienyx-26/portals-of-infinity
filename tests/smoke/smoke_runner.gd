@@ -85,6 +85,8 @@ func _run() -> void:
 	_check(err_exp == OK and get_tree().current_scene.name == "ExpeditionTest", "expedição: cena abre")
 	var exp_scene: Node = get_tree().current_scene
 	_check(exp_scene.get("player") != null and exp_scene.get("portal") != null, "expedição: jogador e portal criados")
+	_check((exp_scene.get("slots") as Dictionary).size() == 5, "Vigília: 5 lugares de construção")
+	_check(SaveService.has_method("save_campaign") and GameState.camp != null, "Vigília: seção de save 'camp' existe")
 
 	# Troca de cenas com transição de portal
 	var err: Error = await SceneRouter.change_to(PORTAL_SCENE)

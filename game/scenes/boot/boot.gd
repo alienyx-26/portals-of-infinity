@@ -106,7 +106,9 @@ func _build() -> void:
 		Settings.apply_quality(str(_quality_option.get_item_metadata(i))))
 	q_row.add_child(_quality_option)
 
-	_btn_nexus = _button(box, func() -> void: SceneRouter.change_to(NEXUS_SCENE))
+	_btn_nexus = _button(box, func() -> void:
+		GameState.return_scene = ""
+		SceneRouter.change_to(NEXUS_SCENE))
 	_btn_expedition = _button(box, func() -> void: SceneRouter.change_to(EXPEDITION_SCENE))
 	_btn_portal = _button(box, func() -> void: SceneRouter.change_to(PORTAL_TEST_SCENE))
 	_btn_save = _button(box, _on_test_save)
